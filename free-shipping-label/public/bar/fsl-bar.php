@@ -5,6 +5,7 @@ namespace Devnet\FSL\Frontend\Bar;
 use Devnet\FSL\Includes\Defaults;
 use Devnet\FSL\Includes\Helper;
 use Devnet\FSL\Includes\Icons;
+use Devnet\FSL\Includes\Placement;
 use Devnet\FSL\Includes\Presets;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -83,19 +84,11 @@ class FSL_Bar {
         }
         $options = DEVNET_FSL_OPTIONS['progress_bar'] ?? [];
         $enable = $options['enable_bar'] ?? false;
-        $cart_hook = $options['cart_position'] ?? Defaults::bar( 'cart_position' );
-        $checkout_hook = $options['checkout_position'] ?? Defaults::bar( 'checkout_position' );
-        $minicart_hook = $options['minicart_position'] ?? Defaults::bar( 'minicart_position' );
+        // Free: on/off on fixed hooks, whatever the saved value is.
+        $cart_hook = Placement::free_hook( 'cart', $options['cart_position'] ?? Defaults::bar( 'cart_position' ) );
+        $checkout_hook = Placement::free_hook( 'checkout', $options['checkout_position'] ?? Defaults::bar( 'checkout_position' ) );
+        $minicart_hook = Placement::free_hook( 'minicart', $options['minicart_position'] ?? Defaults::bar( 'minicart_position' ) );
         $product_hook = '';
-        if ( !empty( $cart_hook ) ) {
-            $cart_hook = 'woocommerce_proceed_to_checkout';
-        }
-        if ( !empty( $checkout_hook ) ) {
-            $checkout_hook = 'woocommerce_review_order_before_submit';
-        }
-        if ( !empty( $minicart_hook ) ) {
-            $minicart_hook = 'woocommerce_widget_shopping_cart_before_buttons';
-        }
         if ( !$enable ) {
             return;
         }
@@ -167,6 +160,11 @@ class FSL_Bar {
         $opt['name'] = 'progress_bar';
         $opt['show_fsl_title'] = true;
         $opt['show_fsl_description'] = true;
+        // The circular bar is Pro: without a valid license a saved one shows as the linear bar, as the settings show it.
+        $circular_allowed = false;
+        if ( !$circular_allowed ) {
+            $opt['bar_type'] = 'linear';
+        }
         $bar_type = $opt['bar_type'] ?? Defaults::bar( 'bar_type' );
         if ( $bar_type === 'circular' ) {
             if ( $opt['inside_circle'] === 'title' ) {
@@ -181,6 +179,9 @@ class FSL_Bar {
             foreach ( $args as $name => $value ) {
                 $opt[$name] = $value;
             }
+        }
+        if ( !$circular_allowed ) {
+            $opt['bar_type'] = 'linear';
         }
         // Bars with their own texts (Gift Bar, Discount bars) have their own switches: not inherited, shown when missing.
         if ( array_key_exists( 'title', $args ) ) {

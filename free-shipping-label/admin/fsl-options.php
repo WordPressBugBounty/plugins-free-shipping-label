@@ -33,6 +33,15 @@ class Options {
      */
     const NO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#8c8f94" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>';
 
+    /**
+     * The "See Pro" pages: Pro's, and its pricing for the block placement lines.
+     *
+     * @since	4.1.0
+     */
+    const PRO_URL = 'https://devnet.hr/plugins/free-shipping-label/';
+
+    const PRO_URL_BLOCKS = self::PRO_URL . '?utm_source=plugin&utm_medium=settings&utm_campaign=block-placement#pricing';
+
     public static function common_options( $name, $premium = false, $type = '' ) {
         $is_disabled = ( $premium ? '__disabled' : '' );
         $desc_bar_placeholders = sprintf( '%s
@@ -427,6 +436,27 @@ class Options {
                 'default' => Defaults::general( 'multilingual' ),
             ],
         ];
+        // Free, and Pro without a valid license: the amounts per method are Pro. A row of its own, as the Pro row is
+        // dimmed and can't be clicked.
+        $cta = self::pro_cta( [
+            'text' => __( 'Set a different free shipping amount for each shipping method.', 'free-shipping-label' ),
+        ] );
+        if ( $cta ) {
+            $after = array_search( 'custom_threshold_per_method__disabled', array_column( $general, 'name' ), true );
+            array_splice(
+                $general,
+                ( false === $after ? count( $general ) : $after + 1 ),
+                0,
+                [[
+                    'type'     => 'html',
+                    'name'     => 'custom_threshold_per_method_pro',
+                    'callback' => function () use($cta) {
+                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in pro_cta().
+                        echo $cta;
+                    },
+                ]]
+            );
+        }
         return apply_filters( 'fsl_settings_general', $general );
     }
 
@@ -698,8 +728,69 @@ class Options {
             self::common_options( 'hide_border_shadow' ),
         ];
         $block_positions_disabled = true;
+        if ( $block_positions_disabled ) {
+            $progress_bar = self::free_positions( $progress_bar );
+            // A saved Pro layout shows (and works) as the default one; saving keeps it (Settings_API::keep_locked_values()).
+            foreach ( $progress_bar as $i => $option ) {
+                if ( 'layout' === ($option['name'] ?? '') ) {
+                    $progress_bar[$i]['shown_value'] = self::current_layout( false );
+                }
+            }
+        }
         $progress_bar = self::group_block_positions( $progress_bar, $block_positions_disabled );
         return apply_filters( 'fsl_settings_progress_bar', $progress_bar );
+    }
+
+    /**
+     * Every choice of a position select, as licensed Pro lists them (side carts aside). Free uses them for labels.
+     */
+    public static function position_choices( $name ) {
+        $choices = [
+            'cart_position'     => [
+                ''                                 => esc_html__( '— Do not display —', 'free-shipping-label' ),
+                'woocommerce_before_cart_totals'   => esc_html__( 'Before cart total', 'free-shipping-label' ),
+                'woocommerce_proceed_to_checkout'  => esc_html__( 'Before "Proceed to checkout"', 'free-shipping-label' ),
+                'woocommerce_after_cart_totals'    => esc_html__( 'After "Proceed to checkout"', 'free-shipping-label' ),
+                'woocommerce_before_cart'          => esc_html__( 'Before cart', 'free-shipping-label' ),
+                'woocommerce_after_cart'           => esc_html__( 'After cart', 'free-shipping-label' ),
+                'woocommerce_before_cart_table'    => esc_html__( 'Before the cart table', 'free-shipping-label' ),
+                'woocommerce_after_cart_table'     => esc_html__( 'After the cart table', 'free-shipping-label' ),
+                'woocommerce_before_cart_contents' => esc_html__( 'Cart table (before items)', 'free-shipping-label' ),
+                'woocommerce_after_cart_contents'  => esc_html__( 'Cart table (after items)', 'free-shipping-label' ),
+            ],
+            'checkout_position' => [
+                ''                                         => esc_html__( '— Do not display —', 'free-shipping-label' ),
+                'woocommerce_before_checkout_form'         => esc_html__( 'Before checkout form', 'free-shipping-label' ),
+                'woocommerce_after_checkout_form'          => esc_html__( 'After checkout form', 'free-shipping-label' ),
+                'woocommerce_checkout_before_order_review' => esc_html__( 'Before the order summary', 'free-shipping-label' ),
+                'woocommerce_review_order_before_submit'   => esc_html__( 'Before "Place order"', 'free-shipping-label' ),
+                'woocommerce_review_order_after_submit'    => esc_html__( 'After "Place order"', 'free-shipping-label' ),
+                'woocommerce_review_order_before_payment'  => esc_html__( 'Before payment', 'free-shipping-label' ),
+            ],
+            'minicart_position' => [
+                ''                                                => esc_html__( '— Do not display —', 'free-shipping-label' ),
+                'woocommerce_before_mini_cart'                    => esc_html__( 'Before the mini-cart', 'free-shipping-label' ),
+                'woocommerce_before_mini_cart_contents'           => esc_html__( 'Before content', 'free-shipping-label' ),
+                'woocommerce_mini_cart_contents'                  => esc_html__( 'After content', 'free-shipping-label' ),
+                'woocommerce_widget_shopping_cart_before_buttons' => esc_html__( 'Before buttons', 'free-shipping-label' ),
+                'woocommerce_after_mini_cart'                     => esc_html__( 'After the mini-cart', 'free-shipping-label' ),
+            ],
+            'product_position'  => [
+                ''                                          => esc_html__( '— Do not display —', 'free-shipping-label' ),
+                'woocommerce_before_single_product'         => esc_html__( 'Before product', 'free-shipping-label' ),
+                'woocommerce_after_single_product'          => esc_html__( 'After product', 'free-shipping-label' ),
+                'woocommerce_before_single_product_summary' => esc_html__( 'Before the product images', 'free-shipping-label' ),
+                'woocommerce_single_product_summary'        => esc_html__( 'Inside product summary', 'free-shipping-label' ),
+                'woocommerce_after_single_product_summary'  => esc_html__( 'After product summary', 'free-shipping-label' ),
+                'woocommerce_before_add_to_cart_form'       => esc_html__( 'Before add to cart form', 'free-shipping-label' ),
+                'woocommerce_after_add_to_cart_form'        => esc_html__( 'After add to cart form', 'free-shipping-label' ),
+                'woocommerce_before_add_to_cart_button'     => esc_html__( 'Before add to cart button', 'free-shipping-label' ),
+                'woocommerce_after_add_to_cart_button'      => esc_html__( 'After add to cart button', 'free-shipping-label' ),
+                'woocommerce_product_meta_start'            => esc_html__( 'Before the SKU and categories', 'free-shipping-label' ),
+                'woocommerce_product_meta_end'              => esc_html__( 'After the SKU and categories', 'free-shipping-label' ),
+            ],
+        ];
+        return $choices[$name] ?? [];
     }
 
     /**
@@ -824,12 +915,21 @@ class Options {
             echo '<p class="description">' . esc_html__( 'A preset fills the design settings; adjust them under Customize design.', 'free-shipping-label' ) . ' <button type="button" class="button-link fsl-preset-reset" data-values="' . esc_attr( wp_json_encode( $reset ) ) . '">' . esc_html__( 'Reset to the default design', 'free-shipping-label' ) . '</button></p>';
             return;
         }
-        echo '<p class="description">' . wp_kses_post( sprintf( 
-            /* translators: 1: <a> to Pro, 2: </a> */
-            __( 'Your bar in each preset. Design presets are Pro. %1$sUpgrade →%2$s', 'free-shipping-label' ),
-            '<a href="' . esc_url( 'https://devnet.hr/plugins/free-shipping-label/' ) . '" target="_blank" rel="noopener noreferrer">',
-            '</a>'
-         ) ) . '</p>';
+        echo '<p class="description">' . esc_html__( 'Your bar in each preset.', 'free-shipping-label' ) . '</p>';
+        $presets = count( Presets::all() );
+        // Translators comment above a statement, not an array key: Freemius drops comments on array keys in the Free zip.
+        /* translators: %d: number of design presets */
+        $text = sprintf( _n(
+            '%d ready-made design and circular bars.',
+            '%d ready-made designs and circular bars.',
+            $presets,
+            'free-shipping-label'
+        ), $presets );
+        $cta = self::pro_cta( [
+            'text' => $text,
+        ] );
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in pro_cta().
+        echo $cta;
     }
 
     /**
@@ -1424,9 +1524,126 @@ class Options {
     }
 
     /**
+     * Free, and Pro without a valid license: each position select shows the value the store acts on
+     * (free_shown_position()), never a disabled Pro choice: those aren't posted, so saving lost a saved block position
+     * and saved "Do not display" for a Pro one the list doesn't have. A saved Pro position, and a former Pro
+     * Progress Bar block that Free stands in for, get a note. Saving keeps them (keep_pro_positions()).
+     */
+    private static function free_positions( $fields ) {
+        $pages = [
+            'cart_position'     => 'cart',
+            'checkout_position' => 'checkout',
+            'minicart_position' => 'minicart',
+            'product_position'  => 'product',
+        ];
+        $saved = (array) get_option( 'devnet_fsl_bar', [] );
+        $link = self::pro_link( self::PRO_URL_BLOCKS );
+        $in_free = [
+            'cart'     => esc_html__( 'In Free, the bar shows before "Proceed to checkout".', 'free-shipping-label' ),
+            'checkout' => esc_html__( 'In Free, the bar shows before "Place order".', 'free-shipping-label' ),
+            'minicart' => esc_html__( 'In Free, the bar shows before the mini-cart buttons.', 'free-shipping-label' ),
+            'product'  => esc_html__( 'In Free, the bar isn\'t shown on the product page.', 'free-shipping-label' ),
+        ];
+        $manual = [
+            'cart'     => esc_html__( 'Your Progress Bar block on the Cart page works with an active Pro licence.', 'free-shipping-label' ),
+            'checkout' => esc_html__( 'Your Progress Bar block on the Checkout page works with an active Pro licence.', 'free-shipping-label' ),
+        ];
+        foreach ( $fields as $i => $field ) {
+            $page = $pages[$field['name'] ?? ''] ?? '';
+            if ( !$page ) {
+                continue;
+            }
+            list( $shown, $note ) = self::free_shown_position( $page, $saved );
+            $fields[$i]['shown_value'] = $shown;
+            if ( 'manual' === $note ) {
+                $fields[$i]['desc'] = $manual[$page] . ' ' . $in_free[$page] . ' ' . $link;
+            }
+            if ( 'pro' === $note ) {
+                $stored = (string) $saved[$field['name']];
+                $label = Placement::positions( $page )[$stored][2] ?? self::position_choices( $field['name'] )[$stored] ?? '';
+                // Not for values no version lists.
+                if ( '' !== $label ) {
+                    $fields[$i]['desc'] = sprintf( 
+                        /* translators: %s: a Pro position, e.g. "Top of the totals sidebar" */
+                        esc_html__( 'Your Pro position "%s" is saved and will be used again with an active Pro licence.', 'free-shipping-label' ),
+                        esc_html( wp_specialchars_decode( $label, ENT_QUOTES ) )
+                     ) . ' ' . $in_free[$page] . ' ' . $link;
+                }
+            }
+        }
+        return $fields;
+    }
+
+    /**
+     * Free, and Pro without a valid license: the value a position select shows for these saved options, the
+     * position the store uses, and why it differs from the saved value: [value, 'pro' | 'manual' | ''].
+     *
+     * - Free's own values show as saved; the block one as the classic one where the select has no block group.
+     * - A Pro block position: Free's block one (Cart, Checkout on block pages), else Free's classic one.
+     * - Any other Pro value: Free's classic one ("Do not display" on the product page).
+     * - "Do not display" with a Progress Bar block on the block Cart or Checkout page (Placement::uses_manual_block()):
+     *   Free's block one, where Block_Bar shows the bar in place of the block.
+     */
+    public static function free_shown_position( $page, $options ) {
+        $name = $page . '_position';
+        $stored = (string) ($options[$name] ?? Defaults::bar( $name ));
+        $free = Placement::FREE_POSITIONS[$page] ?? [];
+        $blocked = isset( $free[1] ) && self::uses_blocks( $page );
+        $target = ( $blocked ? $free[1] : $free[0] ?? '' );
+        if ( '' === $stored ) {
+            return ( $blocked && Placement::uses_manual_block( $page, $options ) ? [$target, 'manual'] : ['', ''] );
+        }
+        if ( in_array( $stored, $free, true ) ) {
+            return [( $stored === ($free[1] ?? null) && !$blocked ? $free[0] : $stored ), ''];
+        }
+        return [( isset( Placement::positions( $page )[$stored] ) ? $target : $free[0] ?? '' ), 'pro'];
+    }
+
+    /**
+     * Free, and Pro without a valid license, saving the Progress Bar (pre_update_option_devnet_fsl_bar): while the
+     * posted position is the one free_shown_position() showed, the saved one stays, so a Pro position, or "Do not
+     * display" next to a Progress Bar block, is used again with a license. Choosing another one replaces it.
+     * "Do not display" chosen on a page with a Progress Bar block is noted (Placement::MANUAL_BLOCK_OFF), so Free
+     * doesn't stand in for the block there.
+     */
+    public static function keep_pro_positions( $value, $old_value ) {
+        if ( !is_array( $value ) || !is_array( $old_value ) ) {
+            return $value;
+        }
+        $off = (array) ($old_value[Placement::MANUAL_BLOCK_OFF] ?? []);
+        foreach ( [
+            'cart',
+            'checkout',
+            'minicart',
+            'product'
+        ] as $page ) {
+            $name = $page . '_position';
+            list( $shown ) = self::free_shown_position( $page, $old_value );
+            if ( !array_key_exists( $name, $value ) || (string) $value[$name] === $shown ) {
+                if ( array_key_exists( $name, $old_value ) ) {
+                    $value[$name] = $old_value[$name];
+                }
+                continue;
+            }
+            if ( '' === (string) $value[$name] && !empty( Placement::block_pages()[$page . '_bar'] ) ) {
+                $off[$page] = 1;
+            } else {
+                unset($off[$page]);
+            }
+        }
+        if ( $off ) {
+            $value[Placement::MANUAL_BLOCK_OFF] = $off;
+        } else {
+            unset($value[Placement::MANUAL_BLOCK_OFF]);
+        }
+        return $value;
+    }
+
+    /**
      * Block-based Cart, Checkout or Mini-Cart: its position select gets the block positions on top and the
-     * classic ones below (third-party carts stay last). The block group is disabled in Free and without a
-     * valid license, like the other Pro positions. Classic pages keep the plain list.
+     * classic ones below (third-party carts stay last). In Free and without a valid license, the block positions
+     * are disabled like the other Pro positions, but Free's own (Placement::FREE_POSITIONS). Classic pages keep the
+     * plain list.
      *
      * @since	4.0.0
      */
@@ -1452,14 +1669,20 @@ class Options {
             }
             $classic_options = $field['options'];
             unset($classic_options['']);
+            // Free: its own block position is enabled, like its classic one; the other block positions aren't.
+            $free_block = ( $block_disabled ? Placement::FREE_POSITIONS[$page][1] ?? '' : '' );
+            $block = [
+                'label'    => $labels[$page][0],
+                'options'  => $block_options,
+                'disabled' => $block_disabled && !$free_block,
+            ];
+            if ( $free_block ) {
+                $block['disabled_options'] = array_diff( array_keys( $block_options ), [$free_block] );
+            }
             $fields[$i]['options'] = [
                 '' => $field['options'][''],
             ];
-            $fields[$i]['optgroup'] = array_merge( [[
-                'label'    => $labels[$page][0],
-                'options'  => $block_options,
-                'disabled' => $block_disabled,
-            ], [
+            $fields[$i]['optgroup'] = array_merge( [$block, [
                 'label'   => $labels[$page][1],
                 'options' => $classic_options,
             ]], $field['optgroup'] ?? [] );
@@ -1826,6 +2049,16 @@ class Options {
                 'sanitize_callback' => 'absint',
             ]
         ];
+        $licensed = false;
+        // Free, and Pro without a valid license: a saved Pro preset shows (and works) as Classic; saving keeps it
+        // (Settings_API::keep_locked_values()).
+        if ( !$licensed ) {
+            foreach ( $product_label as $i => $option ) {
+                if ( 'label_preset' === ($option['name'] ?? '') ) {
+                    $product_label[$i]['shown_value'] = Presets::sanitize_label( ( DEVNET_FSL_OPTIONS['label'] ?? [] )['label_preset'] ?? Defaults::label( 'label_preset' ) );
+                }
+            }
+        }
         return apply_filters( 'fsl_settings_product_label', $product_label );
     }
 
@@ -2082,37 +2315,117 @@ class Options {
     private static function progress_bar_position_notice() {
         $is_pro_active = false;
         $link = '<a href="%s" target="_blank" rel="noopener noreferrer">';
-        $page_types = Helper::detect_wc_cart_checkout_type();
-        $cart = 'block' === ($page_types['cart'] ?? '');
-        $checkout = 'block' === ($page_types['checkout'] ?? '');
-        // Free, and Pro without a valid license, on block pages: only this warning. Licensed Pro gets a line
-        // under each select instead.
-        if ( !$is_pro_active && ($cart || $checkout) ) {
-            $upgrade = sprintf( $link, esc_url( 'https://devnet.hr/plugins/free-shipping-label/' ) );
-            if ( $cart && $checkout ) {
-                $message = sprintf( 
-                    /* translators: 1: <a> to Pro, 2: </a> */
-                    __( 'Your Cart and Checkout use blocks: block positions are Pro. The free version works with the classic Cart and Checkout, so you can switch to those. %1$sUpgrade →%2$s', 'free-shipping-label' ),
-                    $upgrade,
-                    '</a>'
-                 );
-            } else {
-                $message = sprintf(
-                    /* translators: 1: "Cart" or "Checkout", 2: <a> to Pro, 3: </a> */
-                    __( 'Your %1$s uses blocks: block positions are Pro. The free version works with the classic %1$s, so you can switch to it. %2$sUpgrade →%3$s', 'free-shipping-label' ),
-                    ( $cart ? __( 'Cart', 'free-shipping-label' ) : __( 'Checkout', 'free-shipping-label' ) ),
-                    $upgrade,
-                    '</a>'
-                );
-            }
-            return '<div class="devnet-plugin-option-notice--warning"><p>' . $message . '</p></div>';
-        }
-        return '<div class="devnet-plugin-option-notice--info"><p>' . sprintf( 
+        $docs = '<p>' . sprintf( 
             /* translators: 1: <a> to the documentation, 2: </a> */
             __( 'Some themes leave out these spots. Not showing? %1$sSee the docs →%2$s', 'free-shipping-label' ),
             sprintf( $link, esc_url( 'https://devnet.hr/docs/free-shipping-label/progress-bar/' ) ),
             '</a>'
-         ) . '</p></div>';
+         ) . '</p>';
+        // Free, and Pro without a valid license: the Cart and Checkout positions also place the bar in the block
+        // Cart and Checkout (Block_Bar). Licensed Pro gets a line under each select on block pages instead.
+        if ( !$is_pro_active ) {
+            $docs = '<p>' . __( 'The Cart and Checkout positions also apply to the block-based Cart and Checkout.', 'free-shipping-label' ) . '</p>' . $docs . self::pro_cta( [
+                'text' => __( 'More positions, including the Mini-Cart block and the product page.', 'free-shipping-label' ),
+                'url'  => self::PRO_URL_BLOCKS,
+            ] );
+        }
+        return '<div class="devnet-plugin-option-notice--info">' . $docs . '</div>';
+    }
+
+    /**
+     * What the Pro calls to action offer this site, by its Freemius state:
+     * - '' during a trial, with a valid license, or while Pro code runs its Pro features (an expired license may keep
+     *   them): nothing.
+     * - ['days' => n, 'card' => bool] for a trial never used: Freemius's trial checkout.
+     * - 'pro' after a trial, with a license that isn't valid (expired), when no trial is found, or without Freemius's
+     *   pricing page: the "See Pro" link.
+     *
+     * The trial is read as Freemius's own trial notice reads it: an opted-in site's synced plans (none when the API
+     * couldn't sync them), else the trial in the plugin's Freemius init (fsl_fs()).
+     *
+     * @since	4.1.0
+     */
+    public static function pro_offer() {
+        static $offer = null;
+        if ( null !== $offer ) {
+            return $offer;
+        }
+        $fs = fsl_fs();
+        if ( $fs->is_trial() || $fs->has_active_valid_license() ) {
+            return $offer = '';
+        }
+        // The trial checkout starts on Freemius's pricing page, which it doesn't add for every site.
+        if ( $fs->is_trial_utilized() || $fs->has_any_license() || !$fs->is_pricing_page_visible() ) {
+            return $offer = 'pro';
+        }
+        // The SDK has no public getter for the trial's length: read it in the SDK's scope.
+        $trial = \Closure::bind( function () {
+            if ( $this->is_registered() ) {
+                $plans = \FS_Plan_Manager::instance()->get_visible_trial_plans( $this->_plans ?? [] );
+                return ( empty( $plans ) ? [0, false] : [(int) $plans[0]->trial_period, !empty( $plans[0]->is_require_subscription )] );
+            }
+            return [(int) ($this->_trial_days ?? 0), !empty( $this->_is_trial_require_payment )];
+        }, $fs, get_class( $fs ) );
+        list( $days, $card ) = $trial();
+        return $offer = ( $days > 0 ? [
+            'days' => $days,
+            'card' => $card,
+        ] : 'pro' );
+    }
+
+    /**
+     * The link of a Pro call to action (pro_offer()): the trial checkout, or the "See Pro" page $url; '' for none.
+     * $button: the trial as a button, with what to know about its payment.
+     *
+     * @since	4.1.0
+     */
+    public static function pro_link( $url = self::PRO_URL, $button = false ) {
+        $offer = self::pro_offer();
+        if ( !is_array( $offer ) ) {
+            return ( $offer ? self::see_pro_link( $url ) : '' );
+        }
+        /* translators: %d: number of days */
+        $trial = sprintf( _n(
+            'Try Pro free for %d day',
+            'Try Pro free for %d days',
+            $offer['days'],
+            'free-shipping-label'
+        ), $offer['days'] );
+        if ( !$button ) {
+            return '<a href="' . esc_url( fsl_fs()->get_trial_url() ) . '">' . esc_html( $trial ) . ' →</a>';
+        }
+        return '<a class="button button-primary button-small" href="' . esc_url( fsl_fs()->get_trial_url() ) . '">' . esc_html( $trial ) . '</a> <span class="description">' . (( $offer['card'] ? esc_html__( 'Cancel before it ends and you won\'t be charged.', 'free-shipping-label' ) : esc_html__( 'No credit card required.', 'free-shipping-label' ) )) . '</span>';
+    }
+
+    /**
+     * A call to action for a Pro feature, in Free and Pro without a valid license: a PRO badge, the text and
+     * pro_link() as a button; '' during a trial or with a valid license.
+     *
+     * $args: 'text', 'url' (the "See Pro" page). A panel has a 'title' and 'bullets' in place of the text, and links
+     * to the "See Pro" page next to the trial button too.
+     *
+     * @since	4.1.0
+     */
+    public static function pro_cta( $args ) {
+        $url = $args['url'] ?? self::PRO_URL;
+        $link = self::pro_link( $url, true );
+        if ( '' === $link ) {
+            return '';
+        }
+        $badge = '<span class="fsl-layout-card__pro">PRO</span> ';
+        $trial = is_array( self::pro_offer() );
+        // The trial button on a line of its own.
+        if ( empty( $args['title'] ) ) {
+            return '<div class="description fsl-pro-cta">' . $badge . esc_html( $args['text'] ) . (( $trial ? '<br>' : ' ' )) . $link . '</div>';
+        }
+        return '<div class="fsl-pro-cta"><p>' . $badge . '<strong>' . esc_html( $args['title'] ) . '</strong></p>' . '<ul class="ul-disc"><li>' . implode( '</li><li>', array_map( 'esc_html', $args['bullets'] ?? [] ) ) . '</li></ul>' . '<p>' . $link . (( $trial ? ' ' . self::see_pro_link( $url ) : '' )) . '</p></div>';
+    }
+
+    /**
+     * @since	4.1.0
+     */
+    private static function see_pro_link( $url ) {
+        return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'See Pro →', 'free-shipping-label' ) . '</a>';
     }
 
 }

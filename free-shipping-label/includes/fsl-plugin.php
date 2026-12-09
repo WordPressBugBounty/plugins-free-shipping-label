@@ -40,9 +40,11 @@ class FSL_PLUGIN {
         require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/fsl-label.php';
         require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/bar/fsl-bar.php';
         require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/bar/fsl-gift-bar.php';
+        require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/bar/fsl-block-bar.php';
     }
 
     public function run() {
+        Placement::register_hooks();
         new Helper();
         new FSL_Admin($this->get_plugin_name(), $this->get_version());
         new FSL_Public($this->get_plugin_name(), $this->get_version());

@@ -3,8 +3,8 @@ Contributors: devnethr, MarinMatosevic
 Tags: free shipping, progress bar, woocommerce, free shipping bar, free gift
 Requires PHP: 7.4
 Requires at least: 6.8
-Stable tag: 4.0.0
-Tested up to: 7.1
+Stable tag: 4.1.0
+Tested up to: 7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,7 +72,7 @@ With [Free Shipping Label Pro](https://devnet.hr/plugins/free-shipping-label/), 
 - Gift Bar display modes: extend the bar, or show the gift alone or as its own bar  
 - "Almost there" message when customers are close to free shipping  
 - Threshold icon indicators  
-- Automatic placement in the block Cart, Checkout and Mini-Cart  
+- Automatic placement in the block Mini-Cart, and more positions in the block Cart and Checkout  
 - Position controls for the cart, checkout and product page  
 - Shortcode, Gutenberg block and widget  
 - [Animated notice bar](https://devnet.hr/docs/free-shipping-label/notice-bar/) after add to cart  
@@ -179,7 +179,7 @@ A WooCommerce shipping zone with a Free shipping method that has a minimum order
 
 = Does it work with the block-based Cart, Checkout and Mini-Cart? =
 
-Free Shipping Label Pro places the bar there for you: pick a block position in the Progress Bar settings, or add the Progress Bar block yourself. The free version works with the classic Cart and Checkout pages, and the settings page tells you when yours use blocks.
+Yes. The Cart and Checkout positions in the Progress Bar settings also place the bar in the block Cart (before "Proceed to checkout") and the block Checkout (before "Place order"), and it updates as the cart changes. Free Shipping Label Pro adds the block Mini-Cart, more block positions, and a Progress Bar block you can place yourself.
 
 = The bar doesn't show in my theme's mini-cart or side cart =
 
@@ -219,10 +219,20 @@ Pro lets you choose other positions on these pages, and on the product page.
 4. Layouts for several goals
 5. Circular bar in the mini-cart (Pro)
 6. Product label styles
-7. Block Cart and Checkout support (Pro)
+7. Progress bar in the block Cart and Checkout
 
 
 == Changelog ==
+
+= 4.1.0 =
+
+*2026-12-09*
+
+* Fix: Saving the settings without an active Pro licence no longer deletes your Pro settings and positions
+* Fix: Without an active Pro licence, a circular bar or a Pro Gift Bar display falls back to the free one instead of hiding
+* Add: Automatic bar placement in the block Cart and Checkout
+* Add: Free trial links at the Pro options in the settings
+* Update: New installs with the block Cart and Checkout start with the block positions
 
 = 4.0.0 =
 
@@ -767,6 +777,9 @@ Pro lets you choose other positions on these pages, and on the product page.
 * First Launch
 
 == Upgrade Notice ==
+
+= 4.1.0 =
+The free version now places the bar in the block Cart and Checkout. Saving the settings without an active Pro licence no longer deletes your Pro settings, so they come back when you renew.
 
 = 4.0.0 =
 A major update: design presets, new layouts for your goals and a live preview. Requires WordPress 6.8. If you use FSL Discount, update it too. The Multilingual setting is gone: an empty text shows the default text, translated for each language. If you emptied a text to hide it, turn its switch off instead.

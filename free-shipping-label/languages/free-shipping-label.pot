@@ -2,21 +2,21 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Free Shipping Label 4.0.0\n"
+"Project-Id-Version: Free Shipping Label 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free-shipping-label\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-15T07:25:26+00:00\n"
+"POT-Creation-Date: 2026-12-08T09:14:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: free-shipping-label\n"
 
 #. Plugin Name of the plugin
 #: free-shipping-label.php
-#: admin/fsl-settings.php:141
+#: admin/fsl-settings.php:169
 msgid "Free Shipping Label"
 msgstr ""
 
@@ -41,1667 +41,1707 @@ msgid "https://devnet.hr"
 msgstr ""
 
 #. translators: 1: the number of characters that fit on one line, 2: the text's number of characters.
-#: admin/fsl-admin.php:112
-#, php-format
+#: admin/fsl-admin.php:110
 msgid "%2$d characters: may wrap to two lines in a narrow mini-cart (about %1$d fit)."
 msgstr ""
 
-#: admin/fsl-admin.php:188
+#: admin/fsl-admin.php:191
 msgid "More Free Plugins"
 msgstr ""
 
-#: admin/fsl-admin.php:205
+#: admin/fsl-admin.php:208
 msgid "Settings"
 msgstr ""
 
-#: admin/fsl-options.php:49
-#: admin/fsl-options.php:62
+#: admin/fsl-options.php:57
+#: admin/fsl-options.php:70
 msgid "Placeholders:"
 msgstr ""
 
-#: admin/fsl-options.php:74
+#: admin/fsl-options.php:82
 msgid "After free shipping is reached"
 msgstr ""
 
-#: admin/fsl-options.php:80
+#: admin/fsl-options.php:88
 msgid "Show full progress bar"
 msgstr ""
 
-#: admin/fsl-options.php:86
-#: admin/fsl-options.php:2045
+#: admin/fsl-options.php:94
+#: admin/fsl-options.php:2246
 msgid "Text"
 msgstr ""
 
-#: admin/fsl-options.php:87
+#: admin/fsl-options.php:95
 msgid "Leave a text empty to use the default text, translated for each language."
 msgstr ""
 
-#: admin/fsl-options.php:100
-#: admin/fsl-options.php:272
+#: admin/fsl-options.php:108
+#: admin/fsl-options.php:280
 msgid "Title"
 msgstr ""
 
-#: admin/fsl-options.php:106
+#: admin/fsl-options.php:114
 msgid "Show title"
 msgstr ""
 
-#: admin/fsl-options.php:113
-#: admin/fsl-options.php:273
+#: admin/fsl-options.php:121
+#: admin/fsl-options.php:281
 msgid "Description"
 msgstr ""
 
-#: admin/fsl-options.php:119
+#: admin/fsl-options.php:127
 msgid "Show description"
 msgstr ""
 
-#: admin/fsl-options.php:126
+#: admin/fsl-options.php:134
 msgid "Message when the goal is reached"
 msgstr ""
 
-#: admin/fsl-options.php:133
+#: admin/fsl-options.php:141
 msgid "Show message"
 msgstr ""
 
-#: admin/fsl-options.php:140
+#: admin/fsl-options.php:148
 msgid "Design"
 msgstr ""
 
-#: admin/fsl-options.php:146
+#: admin/fsl-options.php:154
 msgid "Bar fill color"
 msgstr ""
 
-#: admin/fsl-options.php:153
+#: admin/fsl-options.php:161
 msgid "Bar background color"
 msgstr ""
 
-#: admin/fsl-options.php:160
+#: admin/fsl-options.php:168
 msgid "Bar border color"
 msgstr ""
 
-#: admin/fsl-options.php:167
+#: admin/fsl-options.php:175
 msgid "Bar height"
 msgstr ""
 
-#: admin/fsl-options.php:168
+#: admin/fsl-options.php:176
 msgid "height in px"
 msgstr ""
 
-#: admin/fsl-options.php:178
+#: admin/fsl-options.php:186
 msgid "Disable animation"
 msgstr ""
 
-#: admin/fsl-options.php:184
+#: admin/fsl-options.php:192
 msgid "Animations to turn off"
 msgstr ""
 
-#: admin/fsl-options.php:186
-#: admin/fsl-options.php:2163
+#: admin/fsl-options.php:194
+#: admin/fsl-options.php:2382
 msgid "All"
 msgstr ""
 
-#: admin/fsl-options.php:187
+#: admin/fsl-options.php:195
 msgid "Moving stripes"
 msgstr ""
 
-#: admin/fsl-options.php:188
+#: admin/fsl-options.php:196
 msgid "Shine"
 msgstr ""
 
-#: admin/fsl-options.php:195
-#: admin/fsl-options.php:2081
+#: admin/fsl-options.php:203
+#: admin/fsl-options.php:2282
 msgid "Hide border and shadow"
 msgstr ""
 
-#: admin/fsl-options.php:201
+#: admin/fsl-options.php:209
 msgid "Bar type"
 msgstr ""
 
-#: admin/fsl-options.php:203
+#: admin/fsl-options.php:211
 msgid "Linear"
 msgstr ""
 
-#: admin/fsl-options.php:204
-#: admin/fsl-options.php:378
+#: admin/fsl-options.php:212
+#: admin/fsl-options.php:386
 msgid "Circular"
 msgstr ""
 
-#: admin/fsl-options.php:211
+#: admin/fsl-options.php:219
 msgid "Goal icons"
 msgstr ""
 
-#: admin/fsl-options.php:217
+#: admin/fsl-options.php:225
 msgid "Icon shape"
 msgstr ""
 
-#: admin/fsl-options.php:219
+#: admin/fsl-options.php:227
 msgid "Round"
 msgstr ""
 
-#: admin/fsl-options.php:220
+#: admin/fsl-options.php:228
 msgid "Rounded"
 msgstr ""
 
-#: admin/fsl-options.php:221
+#: admin/fsl-options.php:229
 msgid "Square"
 msgstr ""
 
-#: admin/fsl-options.php:228
+#: admin/fsl-options.php:236
 msgid "Icon size"
 msgstr ""
 
-#: admin/fsl-options.php:238
+#: admin/fsl-options.php:246
 msgid "Icon background color"
 msgstr ""
 
-#: admin/fsl-options.php:245
+#: admin/fsl-options.php:253
 msgid "Circle size"
 msgstr ""
 
-#: admin/fsl-options.php:246
+#: admin/fsl-options.php:254
 msgid "width and height in px"
 msgstr ""
 
-#: admin/fsl-options.php:257
+#: admin/fsl-options.php:265
 msgid "Ring thickness"
 msgstr ""
 
-#: admin/fsl-options.php:258
+#: admin/fsl-options.php:266
 msgid "In percent of the circle size."
 msgstr ""
 
-#: admin/fsl-options.php:269
+#: admin/fsl-options.php:277
 msgid "Inside circle"
 msgstr ""
 
-#: admin/fsl-options.php:271
+#: admin/fsl-options.php:279
 msgid "Nothing"
 msgstr ""
 
-#: admin/fsl-options.php:274
-#: admin/fsl-options.php:283
-#: admin/fsl-options.php:2056
+#: admin/fsl-options.php:282
+#: admin/fsl-options.php:291
+#: admin/fsl-options.php:2257
 msgid "Icon"
 msgstr ""
 
-#: admin/fsl-options.php:275
+#: admin/fsl-options.php:283
 msgid "Amount left"
 msgstr ""
 
-#: admin/fsl-options.php:276
+#: admin/fsl-options.php:284
 msgid "Percent"
 msgstr ""
 
-#: admin/fsl-options.php:291
+#: admin/fsl-options.php:299
 msgid "Icon color"
 msgstr ""
 
-#: admin/fsl-options.php:298
+#: admin/fsl-options.php:306
 msgid "Circle background color"
 msgstr ""
 
-#: admin/fsl-options.php:305
-#: admin/fsl-options.php:2065
+#: admin/fsl-options.php:313
+#: admin/fsl-options.php:2266
 msgid "Text color"
 msgstr ""
 
-#: admin/fsl-options.php:312
+#: admin/fsl-options.php:320
 msgid "Box background color"
 msgstr ""
 
-#: admin/fsl-options.php:319
+#: admin/fsl-options.php:327
 msgid "Box maximum width"
 msgstr ""
 
-#: admin/fsl-options.php:320
+#: admin/fsl-options.php:328
 msgid "0 = full width"
 msgstr ""
 
-#: admin/fsl-options.php:321
+#: admin/fsl-options.php:329
 msgid "max width in px"
 msgstr ""
 
-#: admin/fsl-options.php:331
+#: admin/fsl-options.php:339
 msgid "Box alignment"
 msgstr ""
 
-#: admin/fsl-options.php:333
-#: admin/fsl-options.php:389
+#: admin/fsl-options.php:341
+#: admin/fsl-options.php:397
 msgid "Center"
 msgstr ""
 
-#: admin/fsl-options.php:334
-#: admin/fsl-options.php:390
+#: admin/fsl-options.php:342
+#: admin/fsl-options.php:398
 msgid "Left"
 msgstr ""
 
-#: admin/fsl-options.php:335
-#: admin/fsl-options.php:391
+#: admin/fsl-options.php:343
+#: admin/fsl-options.php:399
 msgid "Right"
 msgstr ""
 
-#: admin/fsl-options.php:342
+#: admin/fsl-options.php:350
 msgid "Center text"
 msgstr ""
 
-#: admin/fsl-options.php:348
+#: admin/fsl-options.php:356
 msgid "Bar corners"
 msgstr ""
 
-#: admin/fsl-options.php:349
+#: admin/fsl-options.php:357
 msgid "0 = square corners"
 msgstr ""
 
-#: admin/fsl-options.php:359
+#: admin/fsl-options.php:367
 msgid "Remove bar stripes"
 msgstr ""
 
-#: admin/fsl-options.php:414
-#: admin/fsl-options.php:1788
+#: admin/fsl-options.php:422
+#: admin/fsl-options.php:1989
 msgid "Threshold"
 msgstr ""
 
-#: admin/fsl-options.php:420
+#: admin/fsl-options.php:428
 msgid "Initial shipping zone"
 msgstr ""
 
-#: admin/fsl-options.php:421
+#: admin/fsl-options.php:429
 msgid "Used until customers enter their address. With \"None\", the bar shows only after they do."
 msgstr ""
 
-#: admin/fsl-options.php:428
+#: admin/fsl-options.php:436
 msgid "Custom threshold"
 msgstr ""
 
-#: admin/fsl-options.php:429
+#: admin/fsl-options.php:437
 msgid "Your own free shipping amount for all shipping zones, instead of your WooCommerce shipping settings."
 msgstr ""
 
-#: admin/fsl-options.php:430
+#: admin/fsl-options.php:438
 msgid "Amount"
 msgstr ""
 
-#: admin/fsl-options.php:434
+#: admin/fsl-options.php:442
 msgid "Use a custom threshold"
 msgstr ""
 
-#: admin/fsl-options.php:445
+#: admin/fsl-options.php:453
 msgid "Amount per shipping method"
 msgstr ""
 
-#: admin/fsl-options.php:446
+#: admin/fsl-options.php:454
 msgid "Overrides the amount above for that method. Methods left empty use the amount above."
 msgstr ""
 
-#: admin/fsl-options.php:453
+#: admin/fsl-options.php:461
 msgid "Cart and checkout"
 msgstr ""
 
-#: admin/fsl-options.php:459
+#: admin/fsl-options.php:467
 msgid "When free shipping is available"
 msgstr ""
 
-#: admin/fsl-options.php:462
+#: admin/fsl-options.php:470
 msgid "Show all shipping methods"
 msgstr ""
 
-#: admin/fsl-options.php:463
+#: admin/fsl-options.php:471
 msgid "Show only free shipping"
 msgstr ""
 
-#: admin/fsl-options.php:464
+#: admin/fsl-options.php:472
 msgid "Show only free shipping and local pickup"
 msgstr ""
 
-#: admin/fsl-options.php:471
+#: admin/fsl-options.php:479
 msgid "Visibility"
 msgstr ""
 
-#: admin/fsl-options.php:477
+#: admin/fsl-options.php:485
 msgid "Logged-in users only"
 msgstr ""
 
-#: admin/fsl-options.php:520
-#: admin/fsl-options.php:866
-msgid "FunnelKit"
-msgstr ""
-
-#: admin/fsl-options.php:522
-#: admin/fsl-options.php:868
-msgid "After header"
-msgstr ""
-
-#: admin/fsl-options.php:523
-#: admin/fsl-options.php:869
-msgid "Before cart items"
-msgstr ""
-
-#: admin/fsl-options.php:524
-#: admin/fsl-options.php:870
-msgid "After cart items"
-msgstr ""
-
-#: admin/fsl-options.php:525
-#: admin/fsl-options.php:871
-msgid "Before button"
-msgstr ""
-
-#: admin/fsl-options.php:526
-#: admin/fsl-options.php:872
-msgid "After button"
-msgstr ""
-
-#: admin/fsl-options.php:538
-#: admin/fsl-options.php:883
-msgid "WPC Fly Cart"
-msgstr ""
-
-#: admin/fsl-options.php:540
-#: admin/fsl-options.php:885
-msgid "Top of the side cart"
-msgstr ""
-
-#: admin/fsl-options.php:541
-#: admin/fsl-options.php:886
-msgid "Above cart items"
-msgstr ""
-
-#: admin/fsl-options.php:542
-#: admin/fsl-options.php:887
-msgid "Below cart items"
-msgstr ""
-
-#: admin/fsl-options.php:543
-#: admin/fsl-options.php:888
-msgid "Above the footer"
-msgstr ""
-
-#: admin/fsl-options.php:544
-#: admin/fsl-options.php:889
-msgid "Above buttons"
+#: admin/fsl-options.php:515
+msgid "Set a different free shipping amount for each shipping method."
 msgstr ""
 
 #: admin/fsl-options.php:545
-#: admin/fsl-options.php:890
-msgid "Below buttons"
-msgstr ""
-
-#: admin/fsl-options.php:546
-#: admin/fsl-options.php:891
-msgid "Below the footer"
+#: admin/fsl-options.php:865
+msgid "FunnelKit"
 msgstr ""
 
 #: admin/fsl-options.php:547
-#: admin/fsl-options.php:892
-msgid "Bottom of the side cart"
+#: admin/fsl-options.php:867
+msgid "After header"
 msgstr ""
 
-#: admin/fsl-options.php:558
-#: admin/fsl-options.php:902
-msgid "Side Cart"
+#: admin/fsl-options.php:548
+#: admin/fsl-options.php:868
+msgid "Before cart items"
 msgstr ""
 
-#: admin/fsl-options.php:560
-#: admin/fsl-options.php:904
-msgid "Header"
+#: admin/fsl-options.php:549
+#: admin/fsl-options.php:869
+msgid "After cart items"
 msgstr ""
 
-#: admin/fsl-options.php:561
-#: admin/fsl-options.php:905
-msgid "Before products"
+#: admin/fsl-options.php:550
+#: admin/fsl-options.php:870
+msgid "Before button"
 msgstr ""
 
-#: admin/fsl-options.php:562
-#: admin/fsl-options.php:906
-msgid "After products"
+#: admin/fsl-options.php:551
+#: admin/fsl-options.php:871
+msgid "After button"
 msgstr ""
 
 #: admin/fsl-options.php:563
-#: admin/fsl-options.php:907
-msgid "Footer start"
+#: admin/fsl-options.php:882
+msgid "WPC Fly Cart"
 msgstr ""
 
-#: admin/fsl-options.php:564
-#: admin/fsl-options.php:908
-msgid "Footer end"
+#: admin/fsl-options.php:565
+#: admin/fsl-options.php:884
+msgid "Top of the side cart"
 msgstr ""
 
-#: admin/fsl-options.php:575
-msgid "Enable Progress Bar"
+#: admin/fsl-options.php:566
+#: admin/fsl-options.php:885
+msgid "Above cart items"
 msgstr ""
 
-#: admin/fsl-options.php:581
-msgid "Show with local pickup"
+#: admin/fsl-options.php:567
+#: admin/fsl-options.php:886
+msgid "Below cart items"
+msgstr ""
+
+#: admin/fsl-options.php:568
+#: admin/fsl-options.php:887
+msgid "Above the footer"
+msgstr ""
+
+#: admin/fsl-options.php:569
+#: admin/fsl-options.php:888
+msgid "Above buttons"
+msgstr ""
+
+#: admin/fsl-options.php:570
+#: admin/fsl-options.php:889
+msgid "Below buttons"
+msgstr ""
+
+#: admin/fsl-options.php:571
+#: admin/fsl-options.php:890
+msgid "Below the footer"
+msgstr ""
+
+#: admin/fsl-options.php:572
+#: admin/fsl-options.php:891
+msgid "Bottom of the side cart"
+msgstr ""
+
+#: admin/fsl-options.php:583
+#: admin/fsl-options.php:901
+msgid "Side Cart"
+msgstr ""
+
+#: admin/fsl-options.php:585
+#: admin/fsl-options.php:903
+msgid "Header"
+msgstr ""
+
+#: admin/fsl-options.php:586
+#: admin/fsl-options.php:904
+msgid "Before products"
 msgstr ""
 
 #: admin/fsl-options.php:587
+#: admin/fsl-options.php:905
+msgid "After products"
+msgstr ""
+
+#: admin/fsl-options.php:588
+#: admin/fsl-options.php:906
+msgid "Footer start"
+msgstr ""
+
+#: admin/fsl-options.php:589
+#: admin/fsl-options.php:907
+msgid "Footer end"
+msgstr ""
+
+#: admin/fsl-options.php:600
+msgid "Enable Progress Bar"
+msgstr ""
+
+#: admin/fsl-options.php:606
+msgid "Show with local pickup"
+msgstr ""
+
+#: admin/fsl-options.php:612
 msgid "Treat a 0 shipping cost as free shipping"
 msgstr ""
 
-#: admin/fsl-options.php:590
+#: admin/fsl-options.php:615
 msgid "Turn on if another shipping plugin gives free shipping as a 0 rate and the bar still shows."
 msgstr ""
 
 #. translators: 1: <a> to the documentation, 2: </a>
-#: admin/fsl-options.php:593
-#: admin/fsl-options.php:2004
-#, php-format
+#: admin/fsl-options.php:618
+#: admin/fsl-options.php:2205
 msgid "Refer to the %1$sdocumentation%2$s for more information."
 msgstr ""
 
-#: admin/fsl-options.php:603
+#: admin/fsl-options.php:628
 msgid "Positions"
 msgstr ""
 
-#: admin/fsl-options.php:610
+#: admin/fsl-options.php:635
 msgid "Cart position"
 msgstr ""
 
-#: admin/fsl-options.php:612
-#: admin/fsl-options.php:630
-#: admin/fsl-options.php:645
-#: admin/fsl-options.php:660
-#: admin/fsl-options.php:823
-#: admin/fsl-options.php:837
-#: admin/fsl-options.php:854
-#: admin/fsl-options.php:920
+#: admin/fsl-options.php:637
+#: admin/fsl-options.php:655
+#: admin/fsl-options.php:670
+#: admin/fsl-options.php:685
+#: admin/fsl-options.php:951
+#: admin/fsl-options.php:963
+#: admin/fsl-options.php:972
+#: admin/fsl-options.php:980
 msgid "— Do not display —"
 msgstr ""
 
-#: admin/fsl-options.php:613
-#: admin/fsl-options.php:838
+#: admin/fsl-options.php:638
+#: admin/fsl-options.php:952
 msgid "Before cart total"
 msgstr ""
 
-#: admin/fsl-options.php:614
-#: admin/fsl-options.php:839
-#: includes/fsl-placement.php:33
+#: admin/fsl-options.php:639
+#: admin/fsl-options.php:953
+#: includes/fsl-placement.php:159
 msgid "Before \"Proceed to checkout\""
 msgstr ""
 
-#: admin/fsl-options.php:615
-#: admin/fsl-options.php:840
-#: includes/fsl-placement.php:34
+#: admin/fsl-options.php:640
+#: admin/fsl-options.php:954
+#: includes/fsl-placement.php:160
 msgid "After \"Proceed to checkout\""
 msgstr ""
 
-#: admin/fsl-options.php:616
-#: admin/fsl-options.php:841
+#: admin/fsl-options.php:641
+#: admin/fsl-options.php:955
 msgid "Before cart"
 msgstr ""
 
-#: admin/fsl-options.php:617
-#: admin/fsl-options.php:842
+#: admin/fsl-options.php:642
+#: admin/fsl-options.php:956
 msgid "After cart"
 msgstr ""
 
-#: admin/fsl-options.php:618
-#: admin/fsl-options.php:843
+#: admin/fsl-options.php:643
+#: admin/fsl-options.php:957
 msgid "Before the cart table"
 msgstr ""
 
-#: admin/fsl-options.php:619
-#: admin/fsl-options.php:844
+#: admin/fsl-options.php:644
+#: admin/fsl-options.php:958
 msgid "After the cart table"
 msgstr ""
 
-#: admin/fsl-options.php:620
-#: admin/fsl-options.php:845
+#: admin/fsl-options.php:645
+#: admin/fsl-options.php:959
 msgid "Cart table (before items)"
 msgstr ""
 
-#: admin/fsl-options.php:621
-#: admin/fsl-options.php:846
+#: admin/fsl-options.php:646
+#: admin/fsl-options.php:960
 msgid "Cart table (after items)"
 msgstr ""
 
-#: admin/fsl-options.php:628
+#: admin/fsl-options.php:653
 msgid "Checkout position"
 msgstr ""
 
-#: admin/fsl-options.php:631
-#: admin/fsl-options.php:824
+#: admin/fsl-options.php:656
+#: admin/fsl-options.php:964
 msgid "Before checkout form"
 msgstr ""
 
-#: admin/fsl-options.php:632
-#: admin/fsl-options.php:825
+#: admin/fsl-options.php:657
+#: admin/fsl-options.php:965
 msgid "After checkout form"
 msgstr ""
 
-#: admin/fsl-options.php:633
-#: admin/fsl-options.php:826
+#: admin/fsl-options.php:658
+#: admin/fsl-options.php:966
 msgid "Before the order summary"
 msgstr ""
 
-#: admin/fsl-options.php:634
-#: admin/fsl-options.php:827
-#: includes/fsl-placement.php:42
+#: admin/fsl-options.php:659
+#: admin/fsl-options.php:967
+#: includes/fsl-placement.php:168
 msgid "Before \"Place order\""
 msgstr ""
 
-#: admin/fsl-options.php:635
-#: admin/fsl-options.php:828
-#: includes/fsl-placement.php:43
+#: admin/fsl-options.php:660
+#: admin/fsl-options.php:968
+#: includes/fsl-placement.php:169
 msgid "After \"Place order\""
 msgstr ""
 
-#: admin/fsl-options.php:636
-#: admin/fsl-options.php:829
+#: admin/fsl-options.php:661
+#: admin/fsl-options.php:969
 msgid "Before payment"
 msgstr ""
 
-#: admin/fsl-options.php:643
+#: admin/fsl-options.php:668
 msgid "Mini-cart position"
 msgstr ""
 
-#: admin/fsl-options.php:646
-#: admin/fsl-options.php:855
+#: admin/fsl-options.php:671
+#: admin/fsl-options.php:973
 msgid "Before the mini-cart"
 msgstr ""
 
-#: admin/fsl-options.php:647
-#: admin/fsl-options.php:856
+#: admin/fsl-options.php:672
+#: admin/fsl-options.php:974
 msgid "Before content"
 msgstr ""
 
-#: admin/fsl-options.php:648
-#: admin/fsl-options.php:857
+#: admin/fsl-options.php:673
+#: admin/fsl-options.php:975
 msgid "After content"
 msgstr ""
 
-#: admin/fsl-options.php:649
-#: admin/fsl-options.php:858
+#: admin/fsl-options.php:674
+#: admin/fsl-options.php:976
 msgid "Before buttons"
 msgstr ""
 
-#: admin/fsl-options.php:650
-#: admin/fsl-options.php:859
+#: admin/fsl-options.php:675
+#: admin/fsl-options.php:977
 msgid "After the mini-cart"
 msgstr ""
 
-#: admin/fsl-options.php:658
+#: admin/fsl-options.php:683
 msgid "Product page position"
 msgstr ""
 
-#: admin/fsl-options.php:661
-#: admin/fsl-options.php:921
+#: admin/fsl-options.php:686
+#: admin/fsl-options.php:981
 msgid "Before product"
 msgstr ""
 
-#: admin/fsl-options.php:662
-#: admin/fsl-options.php:922
+#: admin/fsl-options.php:687
+#: admin/fsl-options.php:982
 msgid "After product"
 msgstr ""
 
-#: admin/fsl-options.php:663
-#: admin/fsl-options.php:924
+#: admin/fsl-options.php:688
+#: admin/fsl-options.php:984
 msgid "Before the product images"
 msgstr ""
 
-#: admin/fsl-options.php:664
-#: admin/fsl-options.php:925
+#: admin/fsl-options.php:689
+#: admin/fsl-options.php:985
 msgid "Inside product summary"
 msgstr ""
 
-#: admin/fsl-options.php:665
-#: admin/fsl-options.php:926
+#: admin/fsl-options.php:690
+#: admin/fsl-options.php:986
 msgid "After product summary"
 msgstr ""
 
-#: admin/fsl-options.php:666
-#: admin/fsl-options.php:928
+#: admin/fsl-options.php:691
+#: admin/fsl-options.php:988
 msgid "Before add to cart form"
 msgstr ""
 
-#: admin/fsl-options.php:667
-#: admin/fsl-options.php:929
+#: admin/fsl-options.php:692
+#: admin/fsl-options.php:989
 msgid "After add to cart form"
 msgstr ""
 
-#: admin/fsl-options.php:668
-#: admin/fsl-options.php:930
+#: admin/fsl-options.php:693
+#: admin/fsl-options.php:990
 msgid "Before add to cart button"
 msgstr ""
 
-#: admin/fsl-options.php:669
-#: admin/fsl-options.php:931
+#: admin/fsl-options.php:694
+#: admin/fsl-options.php:991
 msgid "After add to cart button"
 msgstr ""
 
-#: admin/fsl-options.php:670
-#: admin/fsl-options.php:933
+#: admin/fsl-options.php:695
+#: admin/fsl-options.php:993
 msgid "Before the SKU and categories"
 msgstr ""
 
-#: admin/fsl-options.php:671
-#: admin/fsl-options.php:934
+#: admin/fsl-options.php:696
+#: admin/fsl-options.php:994
 msgid "After the SKU and categories"
 msgstr ""
 
-#: admin/fsl-options.php:678
+#: admin/fsl-options.php:703
 msgid "Shortcode"
 msgstr ""
 
-#: admin/fsl-options.php:679
+#: admin/fsl-options.php:704
 msgid "Paste it into a page, widget or template to show the bar there."
 msgstr ""
 
-#: admin/fsl-options.php:686
-#: admin/fsl-options.php:1818
+#: admin/fsl-options.php:711
+#: admin/fsl-options.php:2019
 msgid "Label"
 msgstr ""
 
-#: admin/fsl-options.php:687
+#: admin/fsl-options.php:712
 msgid "Short name of this goal in the layouts."
 msgstr ""
 
-#: admin/fsl-options.php:698
+#: admin/fsl-options.php:723
 msgid "Message when close to free shipping"
 msgstr ""
 
 #. translators: %s: part of the free shipping threshold, e.g. 75%
-#: admin/fsl-options.php:701
-#, php-format
+#: admin/fsl-options.php:726
 msgid "Shows from %s of the way to free shipping."
 msgstr ""
 
-#: admin/fsl-options.php:709
+#: admin/fsl-options.php:734
 msgid "Where to show the message"
 msgstr ""
 
-#: admin/fsl-options.php:712
+#: admin/fsl-options.php:737
 msgid "Off"
 msgstr ""
 
-#: admin/fsl-options.php:713
+#: admin/fsl-options.php:738
 msgid "Instead of the title"
 msgstr ""
 
-#: admin/fsl-options.php:714
+#: admin/fsl-options.php:739
 msgid "Instead of the description"
 msgstr ""
 
-#: admin/fsl-options.php:726
-#: admin/fsl-options.php:983
-#: admin/fsl-options.php:2037
-#: admin/fsl-options.php:2210
+#: admin/fsl-options.php:751
+#: admin/fsl-options.php:1034
+#: admin/fsl-options.php:2238
+#: admin/fsl-options.php:2429
 msgid "Design preset"
 msgstr ""
 
-#: admin/fsl-options.php:735
+#: admin/fsl-options.php:760
 msgid "Accent color"
 msgstr ""
 
-#: admin/fsl-options.php:736
+#: admin/fsl-options.php:761
 msgid "The second color of gradient presets."
 msgstr ""
 
-#: admin/fsl-options.php:743
-#: admin/fsl-options.php:1115
+#: admin/fsl-options.php:768
+#: admin/fsl-options.php:1174
 msgid "Layout"
 msgstr ""
 
-#: admin/fsl-options.php:751
+#: admin/fsl-options.php:776
 msgid "Customize design"
 msgstr ""
 
-#: admin/fsl-options.php:771
+#: admin/fsl-options.php:796
 msgid "Text size"
 msgstr ""
 
-#: admin/fsl-options.php:773
+#: admin/fsl-options.php:798
 msgid "Theme default"
 msgstr ""
 
-#: admin/fsl-options.php:774
+#: admin/fsl-options.php:799
 msgid "Small"
 msgstr ""
 
-#: admin/fsl-options.php:775
+#: admin/fsl-options.php:800
 msgid "Medium"
 msgstr ""
 
-#: admin/fsl-options.php:776
+#: admin/fsl-options.php:801
 msgid "Large"
 msgstr ""
 
-#: admin/fsl-options.php:967
+#: admin/fsl-options.php:1018
 msgid "Custom"
 msgstr ""
 
-#: admin/fsl-options.php:1065
+#: admin/fsl-options.php:1118
 msgid "Your bar"
 msgstr ""
 
-#: admin/fsl-options.php:1068
-#: admin/fsl-options.php:2208
+#: admin/fsl-options.php:1121
+#: admin/fsl-options.php:2427
 msgid "Change preset"
 msgstr ""
 
-#: admin/fsl-options.php:1068
+#: admin/fsl-options.php:1121
 msgid "Browse presets"
 msgstr ""
 
-#: admin/fsl-options.php:1078
-#: admin/fsl-options.php:2227
+#: admin/fsl-options.php:1132
+#: admin/fsl-options.php:2447
 msgid "Preset applied. Save to keep it."
 msgstr ""
 
-#: admin/fsl-options.php:1078
-#: admin/fsl-options.php:2227
+#: admin/fsl-options.php:1132
+#: admin/fsl-options.php:2447
 msgid "Undo"
 msgstr ""
 
-#: admin/fsl-options.php:1079
+#: admin/fsl-options.php:1133
 msgid "A preset fills the design settings; adjust them under Customize design."
 msgstr ""
 
-#: admin/fsl-options.php:1079
+#: admin/fsl-options.php:1133
 msgid "Reset to the default design"
 msgstr ""
 
-#. translators: 1: <a> to Pro, 2: </a>
-#: admin/fsl-options.php:1086
-#, php-format
-msgid "Your bar in each preset. Design presets are Pro. %1$sUpgrade →%2$s"
+#: admin/fsl-options.php:1138
+msgid "Your bar in each preset."
 msgstr ""
 
-#: admin/fsl-options.php:1113
+#. translators: %d: number of design presets
+#: admin/fsl-options.php:1144
+msgid "%d ready-made design and circular bars."
+msgid_plural "%d ready-made designs and circular bars."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/fsl-options.php:1172
 msgid "Change layout"
 msgstr ""
 
-#: admin/fsl-options.php:1130
+#: admin/fsl-options.php:1189
 #: includes/fsl-presets.php:498
 msgid "Classic"
 msgstr ""
 
-#: admin/fsl-options.php:1154
+#: admin/fsl-options.php:1213
 msgid "How the bar shows your goals."
 msgstr ""
 
 #. translators: 1: <a> to Pro, 2: </a>
-#: admin/fsl-options.php:1159
-#, php-format
+#: admin/fsl-options.php:1218
 msgid "Layouts marked PRO are Pro. %1$sUpgrade →%2$s"
 msgstr ""
 
-#: admin/fsl-options.php:1183
-#: public/fsl-public.php:98
+#: admin/fsl-options.php:1243
+#: public/fsl-public.php:113
 msgid "Close"
 msgstr ""
 
-#: admin/fsl-options.php:1197
+#: admin/fsl-options.php:1257
 msgid "Checklist"
 msgstr ""
 
-#: admin/fsl-options.php:1197
+#: admin/fsl-options.php:1257
 msgid "Label and amount left"
 msgstr ""
 
-#: admin/fsl-options.php:1198
+#: admin/fsl-options.php:1258
 msgid "Timeline"
 msgstr ""
 
-#: admin/fsl-options.php:1198
+#: admin/fsl-options.php:1258
 msgid "Title and description, no bar"
 msgstr ""
 
-#: admin/fsl-options.php:1199
+#: admin/fsl-options.php:1259
 msgid "Milestones"
 msgstr ""
 
-#: admin/fsl-options.php:1199
+#: admin/fsl-options.php:1259
 msgid "Label, with icons or dots"
 msgstr ""
 
-#: admin/fsl-options.php:1200
+#: admin/fsl-options.php:1260
 msgid "Stepper"
 msgstr ""
 
-#: admin/fsl-options.php:1200
+#: admin/fsl-options.php:1260
 msgid "Label and threshold, with icons or numbers"
 msgstr ""
 
-#: admin/fsl-options.php:1201
+#: admin/fsl-options.php:1261
 msgid "Tier segments"
 msgstr ""
 
-#: admin/fsl-options.php:1201
+#: admin/fsl-options.php:1261
 msgid "A bar per goal, label and amount left"
 msgstr ""
 
-#: admin/fsl-options.php:1202
-#: admin/fsl-options.php:1212
+#: admin/fsl-options.php:1262
+#: admin/fsl-options.php:1272
 msgid "Next goal"
 msgstr ""
 
-#: admin/fsl-options.php:1202
+#: admin/fsl-options.php:1262
 msgid "Description and labels"
 msgstr ""
 
-#: admin/fsl-options.php:1203
+#: admin/fsl-options.php:1263
 msgid "Split header"
 msgstr ""
 
-#: admin/fsl-options.php:1203
+#: admin/fsl-options.php:1263
 msgid "Label and threshold"
 msgstr ""
 
-#: admin/fsl-options.php:1204
+#: admin/fsl-options.php:1264
 msgid "Headline"
 msgstr ""
 
-#: admin/fsl-options.php:1204
+#: admin/fsl-options.php:1264
 msgid "Description, with icons"
 msgstr ""
 
-#: admin/fsl-options.php:1205
+#: admin/fsl-options.php:1265
 msgid "Goal tiles"
 msgstr ""
 
-#: admin/fsl-options.php:1205
+#: admin/fsl-options.php:1265
 msgid "Icon, label and amount left"
 msgstr ""
 
-#: admin/fsl-options.php:1206
+#: admin/fsl-options.php:1266
 msgid "Stacked bars"
 msgstr ""
 
-#: admin/fsl-options.php:1206
+#: admin/fsl-options.php:1266
 msgid "A bar per goal, with icon and label"
 msgstr ""
 
-#: admin/fsl-options.php:1207
+#: admin/fsl-options.php:1267
 msgid "Spotlight"
 msgstr ""
 
-#: admin/fsl-options.php:1207
+#: admin/fsl-options.php:1267
 msgid "Each goal with its icon and amount left"
 msgstr ""
 
-#: admin/fsl-options.php:1208
+#: admin/fsl-options.php:1268
 msgid "Rewards count"
 msgstr ""
 
-#: admin/fsl-options.php:1208
+#: admin/fsl-options.php:1268
 msgid "Goals reached, icons and description"
 msgstr ""
 
-#: admin/fsl-options.php:1209
+#: admin/fsl-options.php:1269
 msgid "Goal markers"
 msgstr ""
 
-#: admin/fsl-options.php:1209
+#: admin/fsl-options.php:1269
 msgid "One ring, a marker at each goal"
 msgstr ""
 
-#: admin/fsl-options.php:1210
+#: admin/fsl-options.php:1270
 msgid "Activity rings"
 msgstr ""
 
-#: admin/fsl-options.php:1210
+#: admin/fsl-options.php:1270
 msgid "A ring per goal"
 msgstr ""
 
-#: admin/fsl-options.php:1211
+#: admin/fsl-options.php:1271
 msgid "Goal arcs"
 msgstr ""
 
-#: admin/fsl-options.php:1211
+#: admin/fsl-options.php:1271
 msgid "The ring split at the goals"
 msgstr ""
 
-#: admin/fsl-options.php:1212
+#: admin/fsl-options.php:1272
 msgid "The next goal, then the one after"
 msgstr ""
 
-#: admin/fsl-options.php:1213
+#: admin/fsl-options.php:1273
 msgid "Ring + checklist"
 msgstr ""
 
-#: admin/fsl-options.php:1213
+#: admin/fsl-options.php:1273
 msgid "The next goal and the list"
 msgstr ""
 
-#: admin/fsl-options.php:1214
+#: admin/fsl-options.php:1274
 msgid "Mini rings"
 msgstr ""
 
-#: admin/fsl-options.php:1214
+#: admin/fsl-options.php:1274
 msgid "A small ring per goal"
 msgstr ""
 
-#: admin/fsl-options.php:1215
+#: admin/fsl-options.php:1275
 #: includes/fsl-presets.php:364
 msgid "Gauge"
 msgstr ""
 
-#: admin/fsl-options.php:1215
+#: admin/fsl-options.php:1275
 msgid "A half circle with the goals"
 msgstr ""
 
-#: admin/fsl-options.php:1216
+#: admin/fsl-options.php:1276
 msgid "Stepper ring"
 msgstr ""
 
-#: admin/fsl-options.php:1216
+#: admin/fsl-options.php:1276
 msgid "The goals as steps around the ring"
 msgstr ""
 
-#: admin/fsl-options.php:1217
+#: admin/fsl-options.php:1277
 msgid "Vertical list"
 msgstr ""
 
-#: admin/fsl-options.php:1218
+#: admin/fsl-options.php:1278
 msgid "Vertical list (alt)"
 msgstr ""
 
-#: admin/fsl-options.php:1219
+#: admin/fsl-options.php:1279
 msgid "Horizontal Labels"
 msgstr ""
 
-#: admin/fsl-options.php:1220
+#: admin/fsl-options.php:1280
 msgid "Horizontal Labels with description"
 msgstr ""
 
-#: admin/fsl-options.php:1221
+#: admin/fsl-options.php:1281
 msgid "Description Only Above"
 msgstr ""
 
-#: admin/fsl-options.php:1222
+#: admin/fsl-options.php:1282
 msgid "Description Only Beneath"
 msgstr ""
 
-#: admin/fsl-options.php:1223
+#: admin/fsl-options.php:1283
 msgid "Threshold Bubbles"
 msgstr ""
 
 #. translators: %s: the name of the layout that replaces this one.
-#: admin/fsl-options.php:1247
-#, php-format
+#: admin/fsl-options.php:1307
 msgid "Replaced by %s"
 msgstr ""
 
-#: admin/fsl-options.php:1443
+#: admin/fsl-options.php:1503
 msgid "Discount"
 msgstr ""
 
 #. translators: {threshold}: the discount's threshold.
-#: admin/fsl-options.php:1445
+#: admin/fsl-options.php:1505
 msgid "Discount on orders over {threshold}"
 msgstr ""
 
 #. translators: {remaining}: the amount left to get the discount.
-#: admin/fsl-options.php:1447
+#: admin/fsl-options.php:1507
 msgid "Add at least {remaining} more to get a discount!"
 msgstr ""
 
-#: admin/fsl-options.php:1448
+#: admin/fsl-options.php:1508
 msgid "You've earned a discount!"
 msgstr ""
 
-#: admin/fsl-options.php:1509
-#: admin/fsl-options.php:1511
+#: admin/fsl-options.php:1569
+#: admin/fsl-options.php:1571
 msgid "Show design options"
 msgstr ""
 
-#: admin/fsl-options.php:1510
-#: admin/fsl-options.php:1511
+#: admin/fsl-options.php:1570
+#: admin/fsl-options.php:1571
 msgid "Hide design options"
 msgstr ""
 
-#: admin/fsl-options.php:1532
+#: admin/fsl-options.php:1592
 msgid "Goals in the preview"
 msgstr ""
 
-#: admin/fsl-options.php:1538
+#: admin/fsl-options.php:1598
 msgid "Preview"
 msgstr ""
 
-#: admin/fsl-options.php:1540
+#: admin/fsl-options.php:1601
 msgid "Progress"
 msgstr ""
 
-#: admin/fsl-options.php:1612
+#: admin/fsl-options.php:1676
+msgid "In Free, the bar shows before \"Proceed to checkout\"."
+msgstr ""
+
+#: admin/fsl-options.php:1677
+msgid "In Free, the bar shows before \"Place order\"."
+msgstr ""
+
+#: admin/fsl-options.php:1678
+msgid "In Free, the bar shows before the mini-cart buttons."
+msgstr ""
+
+#: admin/fsl-options.php:1679
+msgid "In Free, the bar isn't shown on the product page."
+msgstr ""
+
+#: admin/fsl-options.php:1683
+msgid "Your Progress Bar block on the Cart page works with an active Pro licence."
+msgstr ""
+
+#: admin/fsl-options.php:1684
+msgid "Your Progress Bar block on the Checkout page works with an active Pro licence."
+msgstr ""
+
+#. translators: %s: a Pro position, e.g. "Top of the totals sidebar"
+#: admin/fsl-options.php:1710
+msgid "Your Pro position \"%s\" is saved and will be used again with an active Pro licence."
+msgstr ""
+
+#: admin/fsl-options.php:1805
 msgid "CART BLOCK"
 msgstr ""
 
-#: admin/fsl-options.php:1612
+#: admin/fsl-options.php:1805
 msgid "CLASSIC CART"
 msgstr ""
 
-#: admin/fsl-options.php:1613
+#: admin/fsl-options.php:1806
 msgid "CHECKOUT BLOCK"
 msgstr ""
 
-#: admin/fsl-options.php:1613
+#: admin/fsl-options.php:1806
 msgid "CLASSIC CHECKOUT"
 msgstr ""
 
-#: admin/fsl-options.php:1614
+#: admin/fsl-options.php:1807
 msgid "MINI-CART BLOCK"
 msgstr ""
 
-#: admin/fsl-options.php:1614
+#: admin/fsl-options.php:1807
 msgid "CLASSIC MINI-CART"
 msgstr ""
 
-#: admin/fsl-options.php:1654
+#: admin/fsl-options.php:1855
 msgid "Your Cart uses blocks."
 msgstr ""
 
-#: admin/fsl-options.php:1655
+#: admin/fsl-options.php:1856
 msgid "Your Checkout uses blocks."
 msgstr ""
 
-#: admin/fsl-options.php:1656
+#: admin/fsl-options.php:1857
 msgid "Your Mini-Cart uses blocks."
 msgstr ""
 
-#: admin/fsl-options.php:1674
+#: admin/fsl-options.php:1875
 msgid "The Progress Bar is also placed in the Mini-Cart, so it shows twice."
 msgstr ""
 
-#: admin/fsl-options.php:1675
+#: admin/fsl-options.php:1876
 msgid "The Progress Bar is also placed in the page, so it shows twice."
 msgstr ""
 
-#: admin/fsl-options.php:1680
+#: admin/fsl-options.php:1881
 msgid "This position isn't in your Mini-Cart, so the bar doesn't show. Pick another one."
 msgstr ""
 
-#: admin/fsl-options.php:1681
+#: admin/fsl-options.php:1882
 msgid "This position isn't on the page, so the bar doesn't show. Pick another one."
 msgstr ""
 
-#: admin/fsl-options.php:1701
+#: admin/fsl-options.php:1902
 msgid "Enable Notice Bar"
 msgstr ""
 
-#: admin/fsl-options.php:1707
-#: admin/fsl-options.php:1992
+#: admin/fsl-options.php:1908
+#: admin/fsl-options.php:2193
 msgid "Position"
 msgstr ""
 
-#: admin/fsl-options.php:1710
-#: admin/fsl-options.php:1994
+#: admin/fsl-options.php:1911
+#: admin/fsl-options.php:2195
 msgid "Top left"
 msgstr ""
 
-#: admin/fsl-options.php:1711
-#: admin/fsl-options.php:1995
+#: admin/fsl-options.php:1912
+#: admin/fsl-options.php:2196
 msgid "Top right"
 msgstr ""
 
-#: admin/fsl-options.php:1712
-#: admin/fsl-options.php:1996
+#: admin/fsl-options.php:1913
+#: admin/fsl-options.php:2197
 msgid "Bottom left"
 msgstr ""
 
-#: admin/fsl-options.php:1713
-#: admin/fsl-options.php:1997
+#: admin/fsl-options.php:1914
+#: admin/fsl-options.php:2198
 msgid "Bottom right"
 msgstr ""
 
-#: admin/fsl-options.php:1720
-#: admin/fsl-options.php:2014
+#: admin/fsl-options.php:1921
+#: admin/fsl-options.php:2215
 msgid "Vertical margin"
 msgstr ""
 
-#: admin/fsl-options.php:1721
-#: admin/fsl-options.php:2015
+#: admin/fsl-options.php:1922
+#: admin/fsl-options.php:2216
 msgid "Distance from the top or bottom edge"
 msgstr ""
 
-#: admin/fsl-options.php:1728
-#: admin/fsl-options.php:2022
+#: admin/fsl-options.php:1929
+#: admin/fsl-options.php:2223
 msgid "Horizontal margin"
 msgstr ""
 
-#: admin/fsl-options.php:1729
-#: admin/fsl-options.php:2023
+#: admin/fsl-options.php:1930
+#: admin/fsl-options.php:2224
 msgid "Distance from the side"
 msgstr ""
 
-#: admin/fsl-options.php:1736
+#: admin/fsl-options.php:1937
 msgid "Hide automatically"
 msgstr ""
 
-#: admin/fsl-options.php:1737
+#: admin/fsl-options.php:1938
 msgid "Hides 5 seconds after a product is added to the cart."
 msgstr ""
 
-#: admin/fsl-options.php:1768
-#: admin/fsl-options.php:2094
+#: admin/fsl-options.php:1969
+#: admin/fsl-options.php:2295
 msgid "Enable"
 msgstr ""
 
-#: admin/fsl-options.php:1775
+#: admin/fsl-options.php:1976
 msgid "Display"
 msgstr ""
 
-#: admin/fsl-options.php:1777
-#: admin/fsl-options.php:1878
+#: admin/fsl-options.php:1978
+#: admin/fsl-options.php:2079
 msgid "After the previous goal is reached"
 msgstr ""
 
-#: admin/fsl-options.php:1778
-#: admin/fsl-options.php:1879
+#: admin/fsl-options.php:1979
+#: admin/fsl-options.php:2080
 msgid "In the free shipping bar"
 msgstr ""
 
-#: admin/fsl-options.php:1779
-#: admin/fsl-options.php:1880
+#: admin/fsl-options.php:1980
+#: admin/fsl-options.php:2081
 msgid "Gift Bar only"
 msgstr ""
 
-#: admin/fsl-options.php:1780
-#: admin/fsl-options.php:1881
+#: admin/fsl-options.php:1981
+#: admin/fsl-options.php:2082
 msgid "As a separate bar"
 msgstr ""
 
-#: admin/fsl-options.php:1782
+#: admin/fsl-options.php:1983
 msgid "After the previous goal: once free shipping is reached, or right away when the gift comes first or there's no free shipping."
 msgstr ""
 
-#: admin/fsl-options.php:1789
+#: admin/fsl-options.php:1990
 msgid "Cart amount that unlocks the gift"
 msgstr ""
 
-#: admin/fsl-options.php:1798
+#: admin/fsl-options.php:1999
 msgid "Gift product"
 msgstr ""
 
-#: admin/fsl-options.php:1807
+#: admin/fsl-options.php:2008
 msgid "When the gift is unlocked"
 msgstr ""
 
-#: admin/fsl-options.php:1809
-#: admin/fsl-options.php:1889
+#: admin/fsl-options.php:2010
+#: admin/fsl-options.php:2090
 msgid "Do nothing"
 msgstr ""
 
-#: admin/fsl-options.php:1810
-#: admin/fsl-options.php:1890
+#: admin/fsl-options.php:2011
+#: admin/fsl-options.php:2091
 msgid "Add it to the cart for free"
 msgstr ""
 
-#: admin/fsl-options.php:1811
-#: admin/fsl-options.php:1891
+#: admin/fsl-options.php:2012
+#: admin/fsl-options.php:2092
 msgid "Note it on the order"
 msgstr ""
 
-#: admin/fsl-options.php:1819
-#: admin/fsl-options.php:2046
+#: admin/fsl-options.php:2020
+#: admin/fsl-options.php:2247
 msgid "Leave empty to use the default text, translated for each language."
 msgstr ""
 
-#: admin/fsl-options.php:1827
+#: admin/fsl-options.php:2028
 msgid "Price display"
 msgstr ""
 
-#: admin/fsl-options.php:1829
+#: admin/fsl-options.php:2030
 msgid "Label only"
 msgstr ""
 
-#: admin/fsl-options.php:1830
+#: admin/fsl-options.php:2031
 msgid "0.00"
 msgstr ""
 
-#: admin/fsl-options.php:1831
+#: admin/fsl-options.php:2032
 msgid "Crossed-out price and 0.00"
 msgstr ""
 
-#: admin/fsl-options.php:1833
+#: admin/fsl-options.php:2034
 msgid "How the gift's price shows in the cart and checkout."
 msgstr ""
 
-#: admin/fsl-options.php:1844
+#: admin/fsl-options.php:2045
 msgid "Icons"
 msgstr ""
 
-#: admin/fsl-options.php:1851
+#: admin/fsl-options.php:2052
 msgid "Same as Progress Bar"
 msgstr ""
 
-#: admin/fsl-options.php:1852
+#: admin/fsl-options.php:2053
 msgid "Use the Progress Bar's icon style. The gift keeps its own icon."
 msgstr ""
 
-#: admin/fsl-options.php:1914
+#: admin/fsl-options.php:2115
 msgid "Enable Product Label"
 msgstr ""
 
-#: admin/fsl-options.php:1921
+#: admin/fsl-options.php:2122
 msgid "Exclude"
 msgstr ""
 
-#: admin/fsl-options.php:1922
+#: admin/fsl-options.php:2123
 msgid "These products and categories never show the label."
 msgstr ""
 
-#: admin/fsl-options.php:1930
+#: admin/fsl-options.php:2131
 msgid "Always show for shipping class"
 msgstr ""
 
-#: admin/fsl-options.php:1931
+#: admin/fsl-options.php:2132
 msgid "Products in this class show the label whatever their price."
 msgstr ""
 
-#: admin/fsl-options.php:1938
+#: admin/fsl-options.php:2139
 msgid "Single product page"
 msgstr ""
 
-#: admin/fsl-options.php:1944
-#: admin/fsl-options.php:1972
+#: admin/fsl-options.php:2145
+#: admin/fsl-options.php:2173
 msgid "Enable for simple products"
 msgstr ""
 
-#: admin/fsl-options.php:1951
-#: admin/fsl-options.php:1979
+#: admin/fsl-options.php:2152
+#: admin/fsl-options.php:2180
 msgid "Enable for variable products"
 msgstr ""
 
-#: admin/fsl-options.php:1952
-#: admin/fsl-options.php:1980
+#: admin/fsl-options.php:2153
+#: admin/fsl-options.php:2181
 msgid "Shows when the cheapest variation qualifies."
 msgstr ""
 
-#: admin/fsl-options.php:1958
+#: admin/fsl-options.php:2159
 msgid "Enable for the selected variation"
 msgstr ""
 
-#: admin/fsl-options.php:1959
+#: admin/fsl-options.php:2160
 msgid "Shows once the customer picks a qualifying variation."
 msgstr ""
 
-#: admin/fsl-options.php:1965
+#: admin/fsl-options.php:2166
 msgid "Listed products"
 msgstr ""
 
-#: admin/fsl-options.php:1966
+#: admin/fsl-options.php:2167
 msgid "Main shop page, category pages, archive pages, etc."
 msgstr ""
 
-#: admin/fsl-options.php:1986
+#: admin/fsl-options.php:2187
 msgid "Label over image"
 msgstr ""
 
-#: admin/fsl-options.php:2001
+#: admin/fsl-options.php:2202
 msgid "Top positions suit most themes; bottom ones can sit close to the price or button."
 msgstr ""
 
-#: admin/fsl-options.php:2031
+#: admin/fsl-options.php:2232
 msgid "Text label"
 msgstr ""
 
-#: admin/fsl-options.php:2057
+#: admin/fsl-options.php:2258
 msgid "Shown before the text."
 msgstr ""
 
-#: admin/fsl-options.php:2073
+#: admin/fsl-options.php:2274
 msgid "Background color"
 msgstr ""
 
-#: admin/fsl-options.php:2088
+#: admin/fsl-options.php:2289
 msgid "Image Label"
 msgstr ""
 
-#: admin/fsl-options.php:2095
+#: admin/fsl-options.php:2296
 msgid "Shows the image instead of the text label."
 msgstr ""
 
-#: admin/fsl-options.php:2101
+#: admin/fsl-options.php:2302
 msgid "Image"
 msgstr ""
 
-#: admin/fsl-options.php:2102
+#: admin/fsl-options.php:2303
 msgid "Choose from the media library or paste an image URL."
 msgstr ""
 
-#: admin/fsl-options.php:2104
+#: admin/fsl-options.php:2305
 msgid "Choose image"
 msgstr ""
 
-#: admin/fsl-options.php:2111
+#: admin/fsl-options.php:2312
 msgid "Width"
 msgstr ""
 
-#: admin/fsl-options.php:2113
+#: admin/fsl-options.php:2314
 msgid "width in px"
 msgstr ""
 
-#: admin/fsl-options.php:2164
+#: admin/fsl-options.php:2383
 msgid "Simple"
 msgstr ""
 
-#: admin/fsl-options.php:2165
+#: admin/fsl-options.php:2384
 msgid "Colorful"
 msgstr ""
 
-#: admin/fsl-options.php:2166
+#: admin/fsl-options.php:2385
 msgid "Shapes"
 msgstr ""
 
-#: admin/fsl-options.php:2167
+#: admin/fsl-options.php:2386
 msgid "Animated"
 msgstr ""
 
-#: admin/fsl-options.php:2168
+#: admin/fsl-options.php:2387
 msgid "Over images"
 msgstr ""
 
-#: admin/fsl-options.php:2175
+#: admin/fsl-options.php:2394
 msgid "Free"
 msgstr ""
 
-#: admin/fsl-options.php:2211
+#: admin/fsl-options.php:2430
 msgid "Filter presets"
 msgstr ""
 
-#: admin/fsl-options.php:2228
+#: admin/fsl-options.php:2448
 msgid "A preset sets the text and background colors below; change them as you like."
 msgstr ""
 
 #. translators: 1: <a> to Pro, 2: </a>
-#: admin/fsl-options.php:2233
-#, php-format
+#: admin/fsl-options.php:2453
 msgid "Presets marked PRO are Pro. %1$sUpgrade →%2$s"
 msgstr ""
 
-#: admin/fsl-options.php:2265
+#: admin/fsl-options.php:2485
 msgid "Product name"
 msgstr ""
 
 #. translators: %s: gift product name
-#: admin/fsl-options.php:2345
-#, php-format
+#: admin/fsl-options.php:2565
 msgid "%s is a variable product: the cart gets its default variation, or the first one in stock. Select a variation to choose which one."
 msgstr ""
 
-#: admin/fsl-options.php:2364
-#: admin/fsl-options.php:2439
+#: admin/fsl-options.php:2584
+#: admin/fsl-options.php:2659
 msgid "— None —"
 msgstr ""
 
-#. translators: 1: <a> to Pro, 2: </a>
-#: admin/fsl-options.php:2474
-#, php-format
-msgid "Your Cart and Checkout use blocks: block positions are Pro. The free version works with the classic Cart and Checkout, so you can switch to those. %1$sUpgrade →%2$s"
-msgstr ""
-
-#. translators: 1: "Cart" or "Checkout", 2: <a> to Pro, 3: </a>
-#: admin/fsl-options.php:2481
-#, php-format
-msgid "Your %1$s uses blocks: block positions are Pro. The free version works with the classic %1$s, so you can switch to it. %2$sUpgrade →%3$s"
-msgstr ""
-
-#: admin/fsl-options.php:2482
-msgid "Cart"
-msgstr ""
-
-#: admin/fsl-options.php:2482
-msgid "Checkout"
-msgstr ""
-
 #. translators: 1: <a> to the documentation, 2: </a>
-#: admin/fsl-options.php:2493
-#, php-format
+#: admin/fsl-options.php:2684
 msgid "Some themes leave out these spots. Not showing? %1$sSee the docs →%2$s"
 msgstr ""
 
-#: admin/fsl-settings.php:88
+#: admin/fsl-options.php:2692
+msgid "The Cart and Checkout positions also apply to the block-based Cart and Checkout."
+msgstr ""
+
+#: admin/fsl-options.php:2694
+msgid "More positions, including the Mini-Cart block and the product page."
+msgstr ""
+
+#. translators: %d: number of days
+#: admin/fsl-options.php:2771
+msgid "Try Pro free for %d day"
+msgid_plural "Try Pro free for %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/fsl-options.php:2778
+msgid "Cancel before it ends and you won't be charged."
+msgstr ""
+
+#: admin/fsl-options.php:2778
+msgid "No credit card required."
+msgstr ""
+
+#: admin/fsl-options.php:2818
+msgid "See Pro →"
+msgstr ""
+
+#: admin/fsl-settings.php:110
 #: includes/fsl-defaults.php:59
 msgid "Free Shipping"
 msgstr ""
 
-#: admin/fsl-settings.php:93
+#: admin/fsl-settings.php:115
 msgid "Progress Bar"
 msgstr ""
 
-#: admin/fsl-settings.php:98
+#: admin/fsl-settings.php:121
 msgid "Gift Bar"
 msgstr ""
 
-#: admin/fsl-settings.php:103
+#: admin/fsl-settings.php:127
 msgid "Notice Bar"
 msgstr ""
 
-#: admin/fsl-settings.php:108
+#: admin/fsl-settings.php:132
 msgid "Product Label"
 msgstr ""
 
 #. translators: 1: <a> to the documentation, 2: </a>
-#: admin/fsl-settings.php:177
-#, php-format
+#: admin/fsl-settings.php:205
 msgid "New here? The %1$sdocumentation%2$s explains every option. Questions? Contact our support."
 msgstr ""
 
 #. translators: 1: <a> to the documentation, 2: </a>
-#: admin/fsl-settings.php:192
-#, php-format
+#: admin/fsl-settings.php:220
 msgid "The Gift Bar shows with the Progress Bar, so keep it enabled. See the %1$sdocumentation%2$s."
 msgstr ""
 
 #. translators: 1: <a> to the documentation, 2: </a>
-#: admin/fsl-settings.php:207
-#, php-format
+#: admin/fsl-settings.php:235
 msgid "The Notice Bar pops up when a product is added to the cart without a page reload, so your theme needs AJAX add to cart. See the %1$sdocumentation%2$s."
+msgstr ""
+
+#: admin/fsl-settings.php:244
+msgid "Show the progress right after \"Add to cart\""
+msgstr ""
+
+#: admin/fsl-settings.php:246
+msgid "Pops up in a corner of the screen when a product is added to the cart."
+msgstr ""
+
+#: admin/fsl-settings.php:247
+msgid "Shows how much is left for free shipping, in your Progress Bar design."
+msgstr ""
+
+#: admin/fsl-settings.php:248
+msgid "Closes with ✕, or can hide by itself after 5 seconds."
 msgstr ""
 
 #: admin/fsl-threshold-status.php:38
 msgid "Free shipping status"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:43
+#: admin/fsl-threshold-status.php:42
 msgid "Some settings need a look."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:43
+#: admin/fsl-threshold-status.php:42
 msgid "Everything looks fine."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:59
+#: admin/fsl-threshold-status.php:57
 msgid "Shipping zone"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:60
+#: admin/fsl-threshold-status.php:58
 msgid "Free shipping from"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:61
+#: admin/fsl-threshold-status.php:59
 msgid "Notes"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:76
+#: admin/fsl-threshold-status.php:73
 msgid "new visitors"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:83
+#: admin/fsl-threshold-status.php:80
 msgid "Amounts are in your store currency. The Progress Bar and the product label use them."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:97
+#: admin/fsl-threshold-status.php:94
 msgid "Shipping is disabled in WooCommerce (<strong>WooCommerce → Settings → General → Shipping location(s)</strong>), so the Progress Bar doesn't show."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:104
+#: admin/fsl-threshold-status.php:101
 msgid "Customers see the bar and label only after entering an address, because WooCommerce hides shipping costs until then. To change this, uncheck <strong>“Hide shipping costs until an address is entered”</strong> in <strong>WooCommerce → Settings → Shipping → Shipping options</strong>."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:125
+#: admin/fsl-threshold-status.php:122
 msgid "The custom threshold is empty: the bar shows only with shipping methods that have their own custom threshold."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:126
+#: admin/fsl-threshold-status.php:123
 msgid "The custom threshold is on but empty, so the bar doesn't show. Enter an amount, or turn the custom threshold off."
 msgstr ""
 
 #. translators: 1: rule name, 2: amount
-#: admin/fsl-threshold-status.php:137
-#, php-format
+#: admin/fsl-threshold-status.php:134
 msgid "Advanced Free Shipping rule “%1$s” (%2$s) can apply in every zone: when its conditions match, the bar uses its amount."
 msgstr ""
 
 #. translators: %s: shipping zone name
-#: admin/fsl-threshold-status.php:169
-#, php-format
+#: admin/fsl-threshold-status.php:166
 msgid "New visitors start in “%s”, which has no free shipping amount: they see the bar only after entering an address."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:180
+#: admin/fsl-threshold-status.php:177
 msgid "No shipping zone has a free shipping amount, so the bar doesn't show. Add a WooCommerce Free shipping method with a minimum order amount, or set a custom threshold below."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:184
+#: admin/fsl-threshold-status.php:181
 msgid "A plugin or custom code changes the free shipping amount (the <code>fsl_min_amount</code> filter), so your store can show other amounts than this table."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:201
+#: admin/fsl-threshold-status.php:198
 msgid "“Initial shipping zone” has no effect: WooCommerce locates new visitors by their IP address (<strong>WooCommerce → Settings → General → Default customer location</strong>), so the bar starts with their country's zone."
 msgstr ""
 
 #. translators: %s: shipping zone name
-#: admin/fsl-threshold-status.php:221
-#, php-format
+#: admin/fsl-threshold-status.php:218
 msgid "“Initial shipping zone” has no effect: WooCommerce gives new visitors your store's country (<strong>WooCommerce → Settings → General → Default customer location</strong>), so the bar starts with “%s”. To use the initial zone, set that option to “No location by default”."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:230
+#: admin/fsl-threshold-status.php:227
 msgid "“Initial shipping zone” is “None”: the bar shows once customers enter an address."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:236
+#: admin/fsl-threshold-status.php:233
 msgid "The initial shipping zone doesn't exist anymore. Choose another one below."
 msgstr ""
 
 #. translators: 1: rule name, 2: amount, 3: country
-#: admin/fsl-threshold-status.php:262
-#, php-format
+#: admin/fsl-threshold-status.php:259
 msgid "Advanced Free Shipping rule “%1$s”: %2$s in %3$s"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:268
+#: admin/fsl-threshold-status.php:265
 msgid ", when its other conditions match."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:274
+#: admin/fsl-threshold-status.php:271
 msgid "It comes first, so the bar can show its amount instead."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:287
+#: admin/fsl-threshold-status.php:284
 msgid "No free shipping found: the bar doesn't show for addresses in this zone."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:300
+#: admin/fsl-threshold-status.php:297
 msgid "No custom threshold."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:300
+#: admin/fsl-threshold-status.php:297
 msgid "Your custom threshold."
 msgstr ""
 
 #. translators: 1: shipping method, 2: amount
-#: admin/fsl-threshold-status.php:308
-#, php-format
+#: admin/fsl-threshold-status.php:305
 msgid "With “%1$s”: %2$s (its own custom threshold)."
 msgstr ""
 
 #. translators: 1: amount, 2: where it is set
-#: admin/fsl-threshold-status.php:319
-#, php-format
+#: admin/fsl-threshold-status.php:316
 msgid "Free shipping here starts at %1$s (%2$s), but the bar uses your custom threshold."
 msgstr ""
 
 #. translators: %s: shipping methods
-#: admin/fsl-threshold-status.php:326
-#, php-format
+#: admin/fsl-threshold-status.php:323
 msgid "Make sure one of %s gives free shipping from this amount."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:330
+#: admin/fsl-threshold-status.php:327
 msgid "The plugin found no free shipping in this zone, but the bar shows your custom threshold here."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:373
+#: admin/fsl-threshold-status.php:370
 msgid "WooCommerce Free shipping is turned off here."
 msgstr ""
 
 #. translators: %s: shipping method
-#: admin/fsl-threshold-status.php:389
-#, php-format
+#: admin/fsl-threshold-status.php:386
 msgid "From “%s”."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:392
+#: admin/fsl-threshold-status.php:389
 msgid "That method is turned off, but the bar still uses its amount."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:399
+#: admin/fsl-threshold-status.php:396
 msgid "But coupons are disabled in WooCommerce, so customers can't get it."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:401
+#: admin/fsl-threshold-status.php:398
 msgid "WooCommerce Free shipping"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:404
+#: admin/fsl-threshold-status.php:401
 msgid "WooCommerce Free shipping here requires nothing (“Free shipping requires…”: N/A), so shipping is always free and the bar doesn't show."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:406
+#: admin/fsl-threshold-status.php:403
 msgid "WooCommerce Free shipping here has no minimum order amount, so shipping is always free and the bar doesn't show."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:408
+#: admin/fsl-threshold-status.php:405
 msgid "WooCommerce Free shipping here needs a coupon only, so there is no amount to reach."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:411
+#: admin/fsl-threshold-status.php:408
 msgid "WooCommerce Free shipping."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:414
+#: admin/fsl-threshold-status.php:411
 msgid "It also needs a free shipping coupon."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:475
+#: admin/fsl-threshold-status.php:472
 msgid "home"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:475
+#: admin/fsl-threshold-status.php:472
 msgid "locker"
 msgstr ""
 
 #. translators: 1: shipping method, 2: amount
-#: admin/fsl-threshold-status.php:491
-#, php-format
+#: admin/fsl-threshold-status.php:488
 msgid "With “%1$s”: %2$s."
 msgstr ""
 
 #. translators: %s: shipping methods
-#: admin/fsl-threshold-status.php:583
-#, php-format
+#: admin/fsl-threshold-status.php:580
 msgid "The plugin can't read free shipping from %s. If one of them gives free shipping, set a custom threshold."
 msgstr ""
 
-#: admin/fsl-threshold-status.php:636
+#: admin/fsl-threshold-status.php:633
 msgid "OK"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:637
+#: admin/fsl-threshold-status.php:634
 msgid "No free shipping"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:638
+#: admin/fsl-threshold-status.php:635
 msgid "Problem"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:639
+#: admin/fsl-threshold-status.php:636
 msgid "Needs a look"
 msgstr ""
 
-#: admin/fsl-threshold-status.php:640
+#: admin/fsl-threshold-status.php:637
 msgid "Info"
 msgstr ""
 
@@ -1741,75 +1781,75 @@ msgstr ""
 msgid "Free shipping!"
 msgstr ""
 
-#: includes/fsl-placement.php:27
+#: includes/fsl-placement.php:153
 msgid "Above the cart"
 msgstr ""
 
-#: includes/fsl-placement.php:28
+#: includes/fsl-placement.php:154
 msgid "Top of the product list"
 msgstr ""
 
-#: includes/fsl-placement.php:29
+#: includes/fsl-placement.php:155
 msgid "Below the product list"
 msgstr ""
 
-#: includes/fsl-placement.php:30
+#: includes/fsl-placement.php:156
 msgid "Top of the totals sidebar"
 msgstr ""
 
-#: includes/fsl-placement.php:31
+#: includes/fsl-placement.php:157
 msgid "After the \"Cart totals\" heading"
 msgstr ""
 
-#: includes/fsl-placement.php:32
+#: includes/fsl-placement.php:158
 msgid "Before the totals"
 msgstr ""
 
-#: includes/fsl-placement.php:35
+#: includes/fsl-placement.php:161
 msgid "Below the cart"
 msgstr ""
 
-#: includes/fsl-placement.php:38
+#: includes/fsl-placement.php:164
 msgid "Above the checkout"
 msgstr ""
 
-#: includes/fsl-placement.php:39
+#: includes/fsl-placement.php:165
 msgid "Top of the checkout form"
 msgstr ""
 
-#: includes/fsl-placement.php:40
+#: includes/fsl-placement.php:166
 msgid "After the shipping options"
 msgstr ""
 
-#: includes/fsl-placement.php:41
+#: includes/fsl-placement.php:167
 msgid "Before the payment options"
 msgstr ""
 
-#: includes/fsl-placement.php:44
+#: includes/fsl-placement.php:170
 msgid "Top of the order summary column"
 msgstr ""
 
-#: includes/fsl-placement.php:45
+#: includes/fsl-placement.php:171
 msgid "Below the checkout"
 msgstr ""
 
-#: includes/fsl-placement.php:49
+#: includes/fsl-placement.php:175
 msgid "After the title"
 msgstr ""
 
-#: includes/fsl-placement.php:50
+#: includes/fsl-placement.php:176
 msgid "Before the products"
 msgstr ""
 
-#: includes/fsl-placement.php:51
+#: includes/fsl-placement.php:177
 msgid "After the products"
 msgstr ""
 
-#: includes/fsl-placement.php:52
+#: includes/fsl-placement.php:178
 msgid "Before the subtotal"
 msgstr ""
 
-#: includes/fsl-placement.php:53
+#: includes/fsl-placement.php:179
 msgid "Below the buttons"
 msgstr ""
 
@@ -1942,55 +1982,56 @@ msgstr ""
 msgid "Round over images"
 msgstr ""
 
-#: public/bar/fsl-bar.php:648
+#: public/bar/fsl-bar.php:655
 msgid "Waiting for Free Shipping coupon"
 msgstr ""
 
 #. translators: {remaining}: the amount left to reach the goal.
-#: public/bar/fsl-bar.php:1049
-#: public/bar/fsl-bar.php:1411
+#: public/bar/fsl-bar.php:1057
+#: public/bar/fsl-bar.php:1419
 msgid "Unlocked"
 msgstr ""
 
 #. translators: {remaining}: the amount left to reach this goal.
-#: public/bar/fsl-bar.php:1052
+#: public/bar/fsl-bar.php:1060
 msgid "{remaining} to go"
 msgstr ""
 
 #. translators: {remaining}: the amount left to reach the goal.
-#: public/bar/fsl-bar.php:1411
+#: public/bar/fsl-bar.php:1419
 msgid "Add {remaining} more to get"
 msgstr ""
 
 #. translators: %d: the number of rewards.
-#: public/bar/fsl-bar.php:1434
-#, php-format
+#: public/bar/fsl-bar.php:1442
 msgid "Unlock %d reward"
 msgid_plural "Unlock %d rewards"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: the rewards unlocked, 2: all the rewards.
-#: public/bar/fsl-bar.php:1437
-#, php-format
+#: public/bar/fsl-bar.php:1445
 msgid "%1$d of %2$d reward unlocked"
 msgid_plural "%1$d of %2$d rewards unlocked"
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/bar/fsl-bar.php:1439
+#: public/bar/fsl-bar.php:1447
 msgid "All rewards unlocked"
 msgstr ""
 
 #. translators: {threshold}: the last goal's amount.
-#: public/bar/fsl-bar.php:2104
+#: public/bar/fsl-bar.php:2112
 msgid "of {threshold}"
 msgstr ""
 
 #. translators: 1: the step, 2: the number of steps.
-#: public/bar/fsl-bar.php:2120
-#, php-format
+#: public/bar/fsl-bar.php:2128
 msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: public/bar/fsl-block-bar.php:152
+msgid "Progress Bar markup for the block Cart and Checkout, empty when there is nothing to show."
 msgstr ""
 
 #: block-editor/progress-bar/build/block.json

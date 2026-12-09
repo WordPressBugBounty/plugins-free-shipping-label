@@ -41,6 +41,12 @@ class Gift_Bar extends FSL_Bar {
         $enable = $gift_opt['enable_bar'] ?? false;
         $threshold = $gift_opt['threshold'] ?? 0;
         $display = $gift_opt['display'] ?? 'after';
+        // The other display modes are Pro: without a valid license a saved one shows as "After the previous goal is
+        // reached", as the settings show it.
+        $pro_display = false;
+        if ( !$pro_display ) {
+            $display = 'after';
+        }
         // A non-numeric threshold saved before 4.0.0 would throw a TypeError in calculate_percentage().
         if ( !$enable || !$threshold || !is_numeric( $threshold ) ) {
             return $data;

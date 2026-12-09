@@ -16,10 +16,40 @@ class Activator {
      * @since    2.0.0
      */
     public static function check_and_format_options() {
+        // Before the migrations: they set their flags on the first run.
+        $fresh_install = false === get_option( 'devnet_fsl_layout_check' ) && false === get_option( 'devnet_fsl_bar' ) && false === get_option( 'devnet_fsl' );
         self::migrate_layout_option();
         self::migrate_pb_and_gift_bar_options();
         // Keep last: the migrations above write from the DEVNET_FSL_OPTIONS snapshot.
         self::repair_options();
+        // After the migrations: the 3.5 one would clear positions saved without its old keys.
+        if ( $fresh_install ) {
+            self::block_position_defaults();
+        }
+    }
+
+    /**
+     * New install, Cart or Checkout page built with blocks: its block position as the default (Free's, which Pro
+     * has too), so the bar shows there once it's enabled: in Pro the classic default places nothing on block pages.
+     */
+    private static function block_position_defaults() {
+        $page_types = Helper::detect_wc_cart_checkout_type();
+        $bar = get_option( 'devnet_fsl_bar' );
+        $bar = ( is_array( $bar ) ? $bar : [] );
+        $changed = false;
+        foreach ( Placement::FREE_POSITIONS as $page => $free ) {
+            $block_position = $free[1] ?? '';
+            if ( !$block_position ) {
+                continue;
+            }
+            if ( 'block' === ($page_types[$page] ?? '') && !isset( $bar[$page . '_position'] ) ) {
+                $bar[$page . '_position'] = $block_position;
+                $changed = true;
+            }
+        }
+        if ( $changed ) {
+            update_option( 'devnet_fsl_bar', $bar );
+        }
     }
 
     /**

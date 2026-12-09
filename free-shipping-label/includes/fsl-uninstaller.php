@@ -42,5 +42,8 @@ class Uninstaller
         delete_option('devnet_fsl_layout_check');
         delete_option('devnet_fsl_migration_350');
         delete_option('devnet_fsl_repairs');
+        delete_option('devnet_fsl_block_positions');
+        delete_option('devnet_fsl_free_block_bar_used');
+        delete_option('devnet_fsl_block_pages');
     }
 }

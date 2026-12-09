@@ -162,6 +162,7 @@ class Settings_API
                     'tabs'              => $option['tabs'] ?? [],
                     'prefix'             => $option['prefix'] ?? false,
                     'toggle'            => $option['toggle'] ?? [],
+                    'shown_value'       => $option['shown_value'] ?? null,
                 ];
 
 
@@ -206,9 +207,13 @@ class Settings_API
             'a'     => [
                 'href'   => [],
                 'target' => [],
-                'rel'    => []
+                'rel'    => [],
+                'class'  => []
             ],
             'div'   => [
+                'class'  => []
+            ],
+            'span'  => [
                 'class'  => []
             ],
         ];
@@ -555,7 +560,8 @@ class Settings_API
      */
     public function callback_select($args)
     {
-        $value = $this->get_option($args['id'], $args['section'], $args['std']);
+        // shown_value: what the field shows instead of the saved value (Options::free_positions()).
+        $value = $args['shown_value'] ?? $this->get_option($args['id'], $args['section'], $args['std']);
         $size  = isset($args['size']) && !is_null($args['size']) ? $args['size'] : 'regular';
         $optgroup = !empty($args['optgroup']) ? $args['optgroup'] : null;
 
@@ -589,7 +595,7 @@ class Settings_API
 
                 foreach ($group['options'] as $key => $label) {
 
-                    $is_disabled = strpos($key, '_disabled') === 0 ? 'disabled' : '';
+                    $is_disabled = strpos($key, '_disabled') === 0 || in_array($key, $group['disabled_options'] ?? [], true) ? 'disabled' : '';
 
                     printf(
                         '<option value="%s" %s %s>%s</option>',
@@ -952,6 +958,86 @@ class Settings_API
         }
 
         return $options;
+    }
+
+    /**
+     * Saving a section without the license that unlocks its Pro fields (pre_update_option_{section}): the stored
+     * values the form couldn't change stay, so they're used again with the license.
+     *
+     * - A Pro field is posted as `<key>__disabled`: that key is dropped, the stored `<key>` stays.
+     * - A stored key the form didn't post (a Pro-only input, a disabled choice): it stays.
+     * - A field that showed another value than the stored one (`shown_value`, or a select whose stored value is one of
+     *   its disabled Pro choices, so the browser showed the first enabled one): while the posted value is the one it
+     *   showed, the stored one stays. Choosing another value replaces it.
+     *
+     * $skip: keys left to other filters.
+     */
+    public function keep_locked_values($section, $value, $old_value, $skip = [])
+    {
+        if (!is_array($value) || !is_array($old_value)) {
+            return $value;
+        }
+
+        foreach (array_keys($value) as $key) {
+            if ('__disabled' === substr((string) $key, -10)) {
+                unset($value[$key]);
+            }
+        }
+
+        foreach ($old_value as $key => $stored) {
+            // `__disabled` keys saved by older versions are dropped.
+            if (!array_key_exists($key, $value) && '__disabled' !== substr((string) $key, -10) && !in_array($key, $skip, true)) {
+                $value[$key] = $stored;
+            }
+        }
+
+        foreach ($this->settings_fields[$section] ?? [] as $field) {
+            $name = $field['name'] ?? '';
+
+            if ('' === $name || in_array($name, $skip, true) || !array_key_exists($name, $old_value) || !array_key_exists($name, $value)) {
+                continue;
+            }
+
+            $shown = $this->shown_choice($field, $old_value[$name]);
+
+            if (null !== $shown && !is_array($value[$name]) && (string) $value[$name] === (string) $shown && (string) $old_value[$name] !== (string) $shown) {
+                $value[$name] = $old_value[$name];
+            }
+        }
+
+        return $value;
+    }
+
+    /**
+     * The value a field showed for this stored value when it differs, else null. See keep_locked_values().
+     */
+    private function shown_choice($field, $stored)
+    {
+        if (isset($field['shown_value'])) {
+            return $field['shown_value'];
+        }
+
+        if ('select' !== ($field['type'] ?? '') || is_array($stored)) {
+            return null;
+        }
+
+        $enabled = [];
+        $locked  = false;
+        $groups  = array_merge([['options' => (array) ($field['options'] ?? [])]], (array) ($field['optgroup'] ?? []));
+
+        foreach ($groups as $group) {
+            $group_disabled = filter_var($group['disabled'] ?? false, FILTER_VALIDATE_BOOLEAN);
+
+            foreach (array_keys((array) ($group['options'] ?? [])) as $key) {
+                if ($group_disabled || 0 === strpos((string) $key, '_disabled') || in_array($key, $group['disabled_options'] ?? [], true)) {
+                    $locked = true;
+                } else {
+                    $enabled[] = (string) $key;
+                }
+            }
+        }
+
+        return $locked && $enabled && !in_array((string) $stored, $enabled, true) ? $enabled[0] : null;
     }
 
     /**

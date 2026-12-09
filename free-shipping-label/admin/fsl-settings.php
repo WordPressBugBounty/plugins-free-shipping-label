@@ -4,6 +4,7 @@ namespace Devnet\FSL\Admin;
 
 use Devnet\FSL\Frontend\Bar\Gift_Bar;
 use Devnet\FSL\Includes\Icons;
+use Devnet\FSL\Includes\Placement;
 use Devnet\FSL\Includes\Presets;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -45,6 +46,46 @@ class Settings {
             add_filter( 'option_page_capability_' . $section['id'], function () use($capability) {
                 return $capability;
             } );
+        }
+        $licensed = false;
+        // Free, and Pro without a valid license: a save keeps the stored Pro settings the form couldn't change (a former
+        // Pro site gets them back with a license). Positions have their own rule (Options::keep_pro_positions()).
+        $own_sections = [
+            'devnet_fsl_general',
+            'devnet_fsl_bar',
+            'devnet_fsl_gift_bar',
+            'devnet_fsl_notice_bar',
+            'devnet_fsl_label'
+        ];
+        if ( !$licensed && in_array( $option_page, $own_sections, true ) ) {
+            $skip = ( 'devnet_fsl_bar' === $option_page ? [
+                'cart_position',
+                'checkout_position',
+                'minicart_position',
+                'product_position',
+                Placement::MANUAL_BLOCK_OFF
+            ] : [] );
+            add_filter(
+                'pre_update_option_' . $option_page,
+                function ( $value, $old_value ) use($option_page, $skip) {
+                    return $this->settings_api->keep_locked_values(
+                        $option_page,
+                        $value,
+                        $old_value,
+                        $skip
+                    );
+                },
+                10,
+                2
+            );
+            if ( 'devnet_fsl_bar' === $option_page ) {
+                add_filter(
+                    'pre_update_option_devnet_fsl_bar',
+                    [Options::class, 'keep_pro_positions'],
+                    10,
+                    2
+                );
+            }
         }
         // Calling it from here to avoid unnecessary code execution.
         add_action( 'devnet_fsl_form_top', [$this, 'panel_description'] );
@@ -154,6 +195,11 @@ class Settings {
                 '</a>'
              );
             $inner .= '</p>';
+            // Free, and Pro without a valid license: the Notice Bar is Pro.
+            $inner .= Options::pro_cta( [
+                'title'   => __( 'Show the progress right after "Add to cart"', 'free-shipping-label' ),
+                'bullets' => [__( 'Pops up in a corner of the screen when a product is added to the cart.', 'free-shipping-label' ), __( 'Shows how much is left for free shipping, in your Progress Bar design.', 'free-shipping-label' ), __( 'Closes with ✕, or can hide by itself after 5 seconds.', 'free-shipping-label' )],
+            ] );
             $html .= $inner;
         }
         $html .= '</div>';
